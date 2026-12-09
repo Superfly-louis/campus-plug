@@ -27,10 +27,17 @@ export type PaymentAttempt = {
   createdAt: string;
 };
 
-export type PaymentCheckout = {
-  authorizationUrl: string;
-  reference: string;
-};
+export type MobileMoneyProvider = 'mtn' | 'vod' | 'atl';
+
+export type CreatePaymentInput =
+  | { orderId: string; channel: 'card' }
+  | { orderId: string; channel: 'mobile_money'; phone: string; provider: MobileMoneyProvider };
+
+export type PaymentStart =
+  | { kind: 'card'; authorizationUrl: string; reference: string }
+  | { kind: 'prompt'; reference: string }
+  | { kind: 'otp'; reference: string }
+  | { kind: 'paid'; reference: string };
 
 export type PaymentCheck = {
   result: VerifyPaymentResult | null;
@@ -124,22 +131,41 @@ function readRecord(value: unknown): Record<string, unknown> | null {
   return value as Record<string, unknown>;
 }
 
-export async function createPayment(orderId: string): Promise<PaymentCheckout> {
+export async function createPayment(input: CreatePaymentInput): Promise<PaymentStart> {
   await requireUserId();
-  const { data, error } = await supabase.functions.invoke('create-payment', { body: { order_id: orderId } });
+  const payload =
+    input.channel === 'mobile_money'
+      ? { order_id: input.orderId, channel: input.channel, phone: input.phone, provider: input.provider }
+      : { order_id: input.orderId, channel: input.channel };
+  const { data, error } = await supabase.functions.invoke('create-payment', { body: payload });
   if (error) throw new Error(await functionError(error));
+  return readPaymentStart(data);
+}
+
+export async function submitPaymentCode(orderId: string, otp: string): Promise<PaymentStart> {
+  await requireUserId();
+  const { data, error } = await supabase.functions.invoke('create-payment', {
+    body: { order_id: orderId, otp },
+  });
+  if (error) throw new Error(await functionError(error));
+  return readPaymentStart(data);
+}
+
+function readPaymentStart(data: unknown): PaymentStart {
   const body = readRecord(data);
-  const authorizationUrl = body?.authorization_url;
   const reference = body?.reference;
-  if (
-    typeof authorizationUrl !== 'string' ||
-    authorizationUrl.length === 0 ||
-    typeof reference !== 'string' ||
-    reference.length === 0
-  ) {
+  if (typeof reference !== 'string' || reference.length === 0) throw new Error('Paystack request failed');
+  if (body?.channel === 'mobile_money') {
+    if (body.status === 'otp') return { kind: 'otp', reference };
+    if (body.status === 'paid') return { kind: 'paid', reference };
+    if (body.status === 'prompt') return { kind: 'prompt', reference };
     throw new Error('Paystack request failed');
   }
-  return { authorizationUrl, reference };
+  const authorizationUrl = body?.authorization_url;
+  if (typeof authorizationUrl !== 'string' || authorizationUrl.length === 0) {
+    throw new Error('Paystack request failed');
+  }
+  return { kind: 'card', authorizationUrl, reference };
 }
 
 export async function verifyPayment(orderId: string): Promise<PaymentCheck> {

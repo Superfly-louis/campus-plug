@@ -1,6 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { createPayment, getLatestPayment, getPaymentTerms, verifyPayment } from '@/lib/api/payments';
+import {
+  createPayment,
+  getLatestPayment,
+  getPaymentTerms,
+  submitPaymentCode,
+  verifyPayment,
+  type CreatePaymentInput,
+} from '@/lib/api/payments';
 
 import { queryKeys } from '@/hooks/queries/keys';
 
@@ -23,10 +30,22 @@ export function usePaymentTerms(enabled = true) {
 export function useCreatePayment() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (orderId: string) => createPayment(orderId),
-    onSuccess: async (_checkout, orderId) => {
+    mutationFn: (input: CreatePaymentInput) => createPayment(input),
+    onSuccess: async (_checkout, input) => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.orders.all });
-      await queryClient.invalidateQueries({ queryKey: queryKeys.payments.latest(orderId) });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.payments.latest(input.orderId) });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.charges.all });
+    },
+  });
+}
+
+export function useSubmitPaymentCode() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { orderId: string; otp: string }) => submitPaymentCode(input.orderId, input.otp),
+    onSuccess: async (_result, input) => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.orders.all });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.payments.latest(input.orderId) });
       await queryClient.invalidateQueries({ queryKey: queryKeys.charges.all });
     },
   });

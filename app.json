@@ -14,7 +14,6 @@
       "translucent": true
     },
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.campusplug.app",
       "buildNumber": "1"
     },
@@ -26,9 +25,7 @@
       "predictiveBackGestureEnabled": true,
       "adaptiveIcon": {
         "backgroundColor": "#061B36",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/icon.png"
       }
     },
     "web": {
@@ -48,8 +45,8 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#061B36",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "image": "./assets/onboarding/logo.png",
+          "imageWidth": 240
         }
       ],
       "expo-image",
@@ -58,7 +55,7 @@
       [
         "expo-navigation-bar",
         {
-          "style": "dark",
+          "style": "light",
           "enforceContrast": false
         }
       ],

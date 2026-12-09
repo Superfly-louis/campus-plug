@@ -238,6 +238,8 @@ export const gradients: { banner: [string, string]; screen: [string, string] } =
   screen: [colors.background, colors.backgroundDeep],
 };
 
+export const photoScrim = [withAlpha(black, 0.45), withAlpha(black, 0.08), withAlpha(black, 0.82)] as const;
+
 export const fontFamily = {
   jakartaSemiBold: 'PlusJakartaSans_600SemiBold',
   jakartaBold: 'PlusJakartaSans_700Bold',
@@ -329,6 +331,7 @@ export const limits = {
   searchPageSize: 20,
   coverSampleSize: 40,
   maxProductImages: 5,
+  bulkProductMax: 20,
   messageMax: 2000,
   orderQuantityMax: 50,
   orderItemMax: 50,

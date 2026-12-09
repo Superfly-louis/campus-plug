@@ -7,13 +7,6 @@ export type Profile = Pick<
 
 export type UserRole = Profile['role'];
 
-export function isOnboarded(profile: Profile | null): boolean {
-  if (!profile) return false;
-  return Boolean(
-    profile.full_name?.trim() && profile.phone?.trim() && profile.campus_location?.trim(),
-  );
-}
-
 export function roleLabel(role: UserRole): string {
   if (role === 'admin') return 'Admin';
   if (role === 'vendor') return 'Vendor';

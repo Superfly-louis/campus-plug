@@ -4,11 +4,9 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
 import { useAuth } from '@/lib/auth';
 import { entryPath } from '@/lib/entry';
-import { useIntro } from '@/lib/intro';
 
 export default function NotFound() {
-  const { session, profileComplete, recovery } = useAuth();
-  const intro = useIntro();
+  const { session, recovery } = useAuth();
 
   return (
     <Screen>
@@ -22,8 +20,6 @@ export default function NotFound() {
             entryPath({
               signedIn: Boolean(session),
               recovery,
-              profileComplete,
-              introSeen: intro.seen === true,
             }),
           )
         }

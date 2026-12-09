@@ -426,6 +426,7 @@ function ShopDashboard({
       </Pressable>
       <Button label="Edit shop" onPress={() => router.push('/vendor/edit-shop')} variant="secondary" />
       <Button label="Add product" onPress={() => router.push('/vendor/product-form')} />
+      <Button label="Add many" onPress={() => router.push('/vendor/bulk-list')} variant="secondary" />
       {stockError ? <InlineError message={stockError} /> : null}
       {products.isPending ? (
         <MarketplaceState status="loading" />

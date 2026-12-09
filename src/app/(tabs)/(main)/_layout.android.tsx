@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { colors, icon, motion, radius, spacing, typography } from '@/constants/theme';
+import { colors, icon, layout, motion, radius, spacing, typography } from '@/constants/theme';
 import { useConversations } from '@/hooks/queries/useConversations';
 import { useIncomingPendingCount } from '@/hooks/queries/useOrders';
 import { useAuth } from '@/lib/auth';
@@ -27,7 +27,8 @@ function badge(count: number): string | undefined {
 }
 
 function AndroidTabBar() {
-  useThemeMode();
+  const { mode } = useThemeMode();
+  const light = mode === 'light';
   const insets = useSafeAreaInsets();
   const segments: readonly string[] = useSegments();
   const leaf = segments[segments.length - 1];
@@ -58,8 +59,11 @@ function AndroidTabBar() {
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          backgroundColor: colors.surfaceAlt,
+          backgroundColor: light ? colors.indigoDeep : colors.surfaceAlt,
+          borderColor: colors.border,
           borderRadius: radius.pill,
+          borderWidth: layout.borderWidth,
+          elevation: light ? 6 : 0,
           padding: spacing.xxs,
         }}
       >
@@ -67,6 +71,7 @@ function AndroidTabBar() {
           <TabButton
             active={active === tab.name}
             href={tab.href}
+            idle={light ? 'ink' : 'periwinkle'}
             badge={marks[tab.name]}
             icon={tab.icon}
             key={tab.name}
@@ -83,16 +88,18 @@ function TabButton({
   badge: mark,
   href,
   icon: iconName,
+  idle,
   label,
 }: {
   active: boolean;
   badge?: string;
   href: Href;
   icon: IconName;
+  idle: 'ink' | 'periwinkle';
   label: string;
 }) {
   useThemeMode();
-  const tint = active ? 'textOnPrimary' : 'periwinkle';
+  const tint = active ? 'textOnPrimary' : idle;
   return (
     <Pressable
       accessibilityRole="tab"

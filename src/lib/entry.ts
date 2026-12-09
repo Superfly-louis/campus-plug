@@ -1,12 +1,5 @@
-export function entryPath(input: {
-  signedIn: boolean;
-  recovery: boolean;
-  profileComplete: boolean;
-  introSeen: boolean;
-}) {
+export function entryPath(input: { signedIn: boolean; recovery: boolean }) {
   if (input.recovery) return '/reset-password';
-  if (!input.introSeen) return '/welcome';
-  if (!input.signedIn) return '/sign-in';
-  if (!input.profileComplete) return '/onboarding';
+  if (!input.signedIn) return '/welcome';
   return '/' as const;
 }

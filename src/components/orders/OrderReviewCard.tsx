@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, Text, View } from 'react-native';
 
+import { ReviewCelebration } from '@/components/orders/ReviewCelebration';
 import { StarRating } from '@/components/orders/StarRating';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -11,6 +12,8 @@ import { useOrderReview, useSubmitOrderReview } from '@/hooks/queries/useReviews
 import { toFriendlyError } from '@/lib/errors';
 import { useThemeMode } from '@/lib/themeMode';
 
+const thanksMs = 2600;
+
 export function OrderReviewCard({ orderId }: { orderId: string }) {
   useThemeMode();
   const existing = useOrderReview(orderId, true);
@@ -18,7 +21,33 @@ export function OrderReviewCard({ orderId }: { orderId: string }) {
   const [rating, setRating] = useState(0);
   const [body, setBody] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [pulse, setPulse] = useState(0);
+  const [thanks, setThanks] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const review = existing.data;
+
+  useEffect(() => {
+    let active = true;
+    void AccessibilityInfo.isReduceMotionEnabled().then((value) => {
+      if (active) setReduceMotion(value);
+    });
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!thanks) return undefined;
+    const timer = setTimeout(() => setThanks(false), thanksMs);
+    return () => clearTimeout(timer);
+  }, [thanks]);
+
+  function choose(next: number) {
+    setRating(next);
+    setPulse((current) => current + 1);
+  }
 
   async function send() {
     setError(null);
@@ -28,9 +57,20 @@ export function OrderReviewCard({ orderId }: { orderId: string }) {
     }
     try {
       await submit.mutateAsync({ rating, body });
+      if (!reduceMotion) setThanks(true);
     } catch (caught) {
       setError(toFriendlyError(caught));
     }
+  }
+
+  if (thanks) {
+    return (
+      <Card>
+        <Text style={typography.h2}>Thanks for your review</Text>
+        <ReviewCelebration height={140} playId={pulse} onFinish={() => setThanks(false)} />
+        <Text style={typography.bodySmall}>Your rating is on the shop.</Text>
+      </Card>
+    );
   }
 
   return (
@@ -45,7 +85,7 @@ export function OrderReviewCard({ orderId }: { orderId: string }) {
       ) : existing.isPending ? null : (
         <View style={{ gap: spacing.sm }}>
           <Text style={typography.bodySmall}>How was this order? One review for each completed order.</Text>
-          <StarRating onChange={setRating} value={rating} />
+          <StarRating animate={!reduceMotion} onChange={choose} pulse={pulse} value={rating} />
           <TextField
             label="Comment"
             multiline

@@ -112,6 +112,14 @@ export type InitializedTransaction = {
   reference?: string;
 };
 
+export type MobileMoneyProvider = 'mtn' | 'vod' | 'atl';
+
+export type ChargeAttempt = {
+  status?: string;
+  reference?: string;
+  display_text?: string;
+};
+
 export async function initializeTransaction(input: {
   email: string;
   amountPesewas: number;
@@ -135,6 +143,40 @@ export async function initializeTransaction(input: {
   return await paystackRequest<InitializedTransaction>('/transaction/initialize', {
     method: 'POST',
     body: JSON.stringify(body),
+  });
+}
+
+export async function chargeMobileMoney(input: {
+  email: string;
+  amountPesewas: number;
+  reference: string;
+  subaccount: string;
+  transactionChargePesewas: number;
+  orderId: string;
+  phone: string;
+  provider: MobileMoneyProvider;
+}): Promise<ChargeAttempt> {
+  const body: Record<string, unknown> = {
+    email: input.email,
+    amount: String(input.amountPesewas),
+    currency: 'GHS',
+    reference: input.reference,
+    subaccount: input.subaccount,
+    bearer: 'subaccount',
+    mobile_money: { phone: input.phone, provider: input.provider },
+    metadata: { order_id: input.orderId },
+  };
+  if (input.transactionChargePesewas > 0) body.transaction_charge = input.transactionChargePesewas;
+  return await paystackRequest<ChargeAttempt>('/charge', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export async function submitChargeOtp(reference: string, otp: string): Promise<ChargeAttempt> {
+  return await paystackRequest<ChargeAttempt>('/charge/submit_otp', {
+    method: 'POST',
+    body: JSON.stringify({ otp, reference }),
   });
 }
 

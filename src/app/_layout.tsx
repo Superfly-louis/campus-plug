@@ -3,10 +3,11 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState, Platform, Pressable, Text, View } from 'react-native';
 
 import { ErrorBoundary } from '@/components/AppErrorBoundary';
+import { BrandSplash, LaunchSplash } from '@/components/LaunchSplash';
 import { Button } from '@/components/ui/Button';
 import { InlineError } from '@/components/ui/InlineError';
 import { OfflineBanner } from '@/components/ui/OfflineBanner';
@@ -15,12 +16,12 @@ import { colors, layout, query, spacing, typography } from '@/constants/theme';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { entryPath } from '@/lib/entry';
-import { IntroProvider, useIntro } from '@/lib/intro';
 import { PresenceProvider } from '@/lib/presence';
 import { ThemeModeProvider, useThemeMode } from '@/lib/themeMode';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 400, fade: true });
 void SystemUI.setBackgroundColorAsync(colors.background);
 
 const queryClient = new QueryClient({
@@ -68,9 +69,7 @@ export default function RootLayout() {
   return (
     <ErrorBoundary>
       <ThemeModeProvider>
-        <QueryClientProvider client={queryClient}>
-          <IntroProvider>{app}</IntroProvider>
-        </QueryClientProvider>
+        <QueryClientProvider client={queryClient}>{app}</QueryClientProvider>
       </ThemeModeProvider>
     </ErrorBoundary>
   );
@@ -105,70 +104,69 @@ function SetupRequired({ fontsReady }: { fontsReady: boolean }) {
 
 function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   useThemeMode();
-  const { ready, session, profile, profileComplete, profileError, linkError, clearLinkError, recovery, refreshProfile, signOut } =
+  const { ready, session, profile, profileError, linkError, clearLinkError, recovery, refreshProfile, signOut } =
     useAuth();
-  const intro = useIntro();
+  const [introDone, setIntroDone] = useState(false);
+  const finishIntro = useCallback(() => setIntroDone(true), []);
 
-  useEffect(() => {
-    if (fontsReady && ready && intro.seen !== null) void SplashScreen.hideAsync();
-  }, [fontsReady, ready, intro.seen]);
-
-  if (!fontsReady || !ready || intro.seen === null) return null;
+  if (!fontsReady || !ready) return null;
 
   const entry = entryPath({
     signedIn: Boolean(session),
     recovery,
-    profileComplete,
-    introSeen: intro.seen === true,
   });
-
-  if (session && !profile) {
-    return (
-      <View style={{ flex: 1, backgroundColor: colors.background }}>
-        <ThemeStatus />
-        <OfflineBanner />
-        <Screen>
-          <Text style={typography.h1}>Profile unavailable</Text>
-          <InlineError message={profileError ?? 'Your profile could not be loaded.'} />
-          <Button label="Try again" onPress={() => void refreshProfile()} />
-          <Button label="Sign out" onPress={() => void signOut()} variant="ghost" />
-        </Screen>
-      </View>
-    );
-  }
+  const profilePending = Boolean(session) && !profile && profileError == null;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ThemeStatus />
-      <OfflineBanner />
-      {linkError ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Dismiss"
-          onPress={clearLinkError}
-          style={{ paddingHorizontal: layout.screenPadding, paddingVertical: spacing.sm }}
-        >
-          <InlineError message={linkError} />
-        </Pressable>
-      ) : null}
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-        <Stack.Protected guard={!recovery && intro.seen === false} redirectTo={entry}>
-          <Stack.Screen name="welcome" />
-        </Stack.Protected>
-        <Stack.Protected guard={!session && !recovery && intro.seen === true} redirectTo={entry}>
-          <Stack.Screen name="(auth)" />
-        </Stack.Protected>
-        <Stack.Protected guard={!session || recovery} redirectTo={entry}>
-          <Stack.Screen name="reset-password" />
-        </Stack.Protected>
-        <Stack.Protected guard={Boolean(session) && !recovery && intro.seen === true && !profileComplete} redirectTo={entry}>
-          <Stack.Screen name="onboarding" options={{ contentStyle: { backgroundColor: colors.paper } }} />
-        </Stack.Protected>
-        <Stack.Protected guard={Boolean(session) && !recovery && intro.seen === true && profileComplete} redirectTo={entry}>
-          <Stack.Screen name="(tabs)" />
-        </Stack.Protected>
-        <Stack.Screen name="+not-found" />
-      </Stack>
+      <View
+        accessibilityElementsHidden={!introDone || profilePending}
+        importantForAccessibility={introDone && !profilePending ? 'auto' : 'no-hide-descendants'}
+        style={{ flex: 1 }}
+      >
+        {profilePending ? (
+          <BrandSplash />
+        ) : session && !profile ? (
+          <View style={{ flex: 1, backgroundColor: colors.background }}>
+            <ThemeStatus />
+            <OfflineBanner />
+            <Screen>
+              <Text style={typography.h1}>Profile unavailable</Text>
+              <InlineError message={profileError ?? 'Your profile could not be loaded. Try again.'} />
+              <Button label="Try again" onPress={() => void refreshProfile()} />
+              <Button label="Sign out" onPress={() => void signOut()} variant="ghost" />
+            </Screen>
+          </View>
+        ) : (
+          <View style={{ flex: 1, backgroundColor: colors.background }}>
+            <ThemeStatus />
+            <OfflineBanner />
+            {linkError ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Dismiss"
+                onPress={clearLinkError}
+                style={{ paddingHorizontal: layout.screenPadding, paddingVertical: spacing.sm }}
+              >
+                <InlineError message={linkError} />
+              </Pressable>
+            ) : null}
+            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+              <Stack.Protected guard={!session && !recovery} redirectTo={entry}>
+                <Stack.Screen name="(auth)" />
+              </Stack.Protected>
+              <Stack.Protected guard={!session || recovery} redirectTo={entry}>
+                <Stack.Screen name="reset-password" />
+              </Stack.Protected>
+              <Stack.Protected guard={Boolean(session) && !recovery} redirectTo={entry}>
+                <Stack.Screen name="(tabs)" />
+              </Stack.Protected>
+              <Stack.Screen name="+not-found" />
+            </Stack>
+          </View>
+        )}
+      </View>
+      {introDone ? null : <LaunchSplash onFinish={finishIntro} />}
     </View>
   );
 }

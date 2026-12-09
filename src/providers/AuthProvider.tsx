@@ -16,7 +16,6 @@ import { toFriendlyError } from '@/lib/errors';
 import type { Profile } from '@/lib/profile';
 import { deactivateDevicePushToken, registerDevicePushToken } from '@/lib/push';
 import { supabase } from '@/lib/supabase';
-import { validateCampus, validateName, validatePhone } from '@/lib/validate';
 import type { Database } from '../../types/database.types';
 
 const profileColumns = 'id, full_name, phone, avatar_url, campus_location, role';
@@ -29,7 +28,6 @@ type AuthContextValue = {
   session: Session | null;
   profile: Profile | null;
   vendor: Vendor | null;
-  profileComplete: boolean;
   profileError: string | null;
   linkError: string | null;
   clearLinkError: () => void;
@@ -44,7 +42,6 @@ type AuthContextValue = {
   confirmPasswordReset: (email: string, code: string, password: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
-  completeOnboarding: (input: { fullName: string; phone: string; campus: string }) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -299,33 +296,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) raise(error);
   }, []);
 
-  const completeOnboarding = useCallback(
-    async (input: { fullName: string; phone: string; campus: string }) => {
-      const userId = session?.user.id;
-      if (!userId) throw new Error('Sign in before saving your profile.');
-      const nameError = validateName(input.fullName);
-      const phoneError = validatePhone(input.phone);
-      const campusError = validateCampus(input.campus);
-      if (nameError || phoneError || campusError) {
-        throw new Error(nameError ?? phoneError ?? campusError ?? 'Check the form.');
-      }
-
-      const { data, error } = await supabase
-        .from('profiles')
-        .update({
-          full_name: input.fullName.trim(),
-          phone: input.phone.trim(),
-          campus_location: input.campus.trim(),
-        })
-        .eq('id', userId)
-        .select(profileColumns)
-        .single();
-      if (error) raise(error);
-      setProfile(data);
-    },
-    [session?.user.id],
-  );
-
   const clearLinkError = useCallback(() => setLinkError(null), []);
 
   const value = useMemo<AuthContextValue>(
@@ -335,7 +305,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       profile,
       vendor,
-      profileComplete: Boolean(profile?.phone && profile?.campus_location),
       profileError,
       linkError,
       clearLinkError,
@@ -350,11 +319,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       confirmPasswordReset,
       updatePassword,
       signOut,
-      completeOnboarding,
     }),
     [
       clearLinkError,
-      completeOnboarding,
       confirmPasswordReset,
       linkError,
       profile,

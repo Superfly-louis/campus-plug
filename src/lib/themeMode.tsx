@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { NavigationBar } from 'expo-navigation-bar';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Appearance, Platform } from 'react-native';
 import * as SystemUI from 'expo-system-ui';
@@ -52,7 +53,12 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
     void AsyncStorage.setItem(storageKey, next);
   }, []);
 
-  return <ThemeModeContext.Provider value={{ mode, setMode }}>{children}</ThemeModeContext.Provider>;
+  return (
+    <ThemeModeContext.Provider value={{ mode, setMode }}>
+      {children}
+      {Platform.OS === 'android' ? <NavigationBar style={mode === 'light' ? 'dark' : 'light'} /> : null}
+    </ThemeModeContext.Provider>
+  );
 }
 
 export function useThemeMode(): ThemeModeContextValue {
