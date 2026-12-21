@@ -19,7 +19,7 @@
     },
     "android": {
       "package": "com.campusplug.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "backgroundColor": "#061B36",
       "softwareKeyboardLayoutMode": "resize",
       "predictiveBackGestureEnabled": true,
