@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+
+const deleteMail = `mailto:${site.supportEmail}?subject=${encodeURIComponent('Delete my account')}`;
+---
+
+<Base
+  title="Delete account"
+  description="How to delete a Campus Plug account in the app or by email, and what is kept afterwards."
+>
+  <article class="legal wrap">
+    <h1>Delete account</h1>
+    <p class="updated">Last updated: {site.lastUpdated}</p>
+
+    <h2>In the app</h2>
+    <p>Open Campus Plug and go to {site.deleteAccountPath}.</p>
+
+    <h2>If you cannot open the app</h2>
+    <p>
+      Email <a href={deleteMail}>{site.supportEmail}</a> from your registered email address.
+      Use the subject "Delete my account". We will confirm the request.
+    </p>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>Profile data.</li>
+      <li>Uploaded images.</li>
+      <li>Messages.</li>
+    </ul>
+    <p>If you are a vendor, your shop is removed.</p>
+
+    <h2>What is kept</h2>
+    <p>Order and payment records are kept in anonymised form, so the other person's order history and our accounting stay intact.</p>
+
+    <h2>How long it takes</h2>
+    <p>We aim to complete deletion {site.deletionTimeline}.</p>
+
+    <p>
+      See the <a href="/privacy">Privacy Policy</a> and <a href="/support">Support</a>.
+    </p>
+  </article>
+</Base>

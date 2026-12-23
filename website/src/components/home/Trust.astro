@@ -1,0 +1,134 @@
+---
+import { site } from '../../config';
+import FaqItem from '../FaqItem.astro';
+import Photo from '../Photo.astro';
+---
+
+<section class="sec trust">
+  <i data-cord class="cord-r cord-top" aria-hidden="true"></i>
+  <i data-cord class="cord-r cord-bot" aria-hidden="true"></i>
+  <div class="wrap grid">
+    <div class="photo" data-rise><Photo name="safety" sizes="(min-width: 900px) 440px, 90vw" /></div>
+    <div>
+      <h2 class="pledge">
+        Every vendor is approved before they can sell. Chat and orders stay inside the app. You always know where your order stands.
+      </h2>
+      <p class="sub">Read our <a href="/support">safety tips</a> before you meet up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec faqs">
+  <i data-cord class="cord-l cord-top" aria-hidden="true"></i>
+  <i data-cord class="cord-l cord-bot" aria-hidden="true"></i>
+  <div class="wrap grid">
+    <div class="ask">
+      <h2 data-stretch>
+        <span class="line">Got a</span>
+        <span class="line" style="--i:1">question?</span>
+      </h2>
+      <p class="sub">Can't find it here? <a href="/support">Talk to us</a>.</p>
+    </div>
+    <div class="list" data-rise>
+      <FaqItem group="home" question="Who can use Campus Plug?">
+        <p>Buyers and student vendors at {site.launchCampus}. You need to be {site.minAge} or over.</p>
+      </FaqItem>
+      <FaqItem group="home" question="How do I become a vendor?">
+        <p>Apply, get approved by our team, then list your products and start selling. See <a href="#vendors">selling on Campus Plug</a>.</p>
+      </FaqItem>
+      <FaqItem group="home" question="How do payments work?">
+        <p>Pay cash when you meet the vendor, or pay online through Paystack with mobile money or card after the vendor accepts your order.</p>
+      </FaqItem>
+      <FaqItem group="home" question="Is my data safe?">
+        <p>The <a href="/privacy">Privacy Policy</a> explains what the app collects and how it is used.</p>
+      </FaqItem>
+      <FaqItem group="home" question="How do I delete my account?">
+        <p>In the app, go to {site.deleteAccountPath}. The <a href="/delete-account">delete account</a> page explains what is removed.</p>
+      </FaqItem>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .photo {
+    overflow: hidden;
+    aspect-ratio: 1.35;
+    border-radius: 40px 40px 50% 50% / 34px 34px 40% 40%;
+  }
+
+  .photo :global(img) {
+    object-position: 26% 50%;
+  }
+
+  .pledge {
+    margin-bottom: 24px;
+    font-size: clamp(1.45rem, 6.6vw, 2.1rem);
+    font-stretch: 100%;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .pledge :global(span) {
+    color: #cfc6ea;
+    transition: color 0.35s ease;
+  }
+
+  .pledge :global(.lit) {
+    color: var(--ink);
+  }
+
+  .faqs {
+    padding-top: 0;
+  }
+
+  .faqs .cord-top {
+    top: 0;
+  }
+
+  .ask .sub {
+    margin: 20px 0 0;
+  }
+
+  .list {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+
+  @media (min-width: 900px) {
+    .trust .grid,
+    .faqs .grid {
+      gap: 36px;
+    }
+
+    .trust .grid {
+      grid-template-columns: 0.72fr 1fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .photo {
+      aspect-ratio: 0.85;
+    }
+
+    .pledge {
+      font-size: clamp(2.2rem, 3.7vw, 3.5rem);
+    }
+
+    .faqs .grid {
+      grid-template-columns: 0.85fr 1fr;
+      gap: 64px;
+    }
+
+    .ask {
+      position: sticky;
+      top: 130px;
+      align-self: start;
+    }
+  }
+</style>

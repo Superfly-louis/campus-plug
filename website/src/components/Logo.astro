@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-mark.png';
+
+interface Props {
+  size?: number;
+}
+
+const { size = 40 } = Astro.props;
+const width = Math.round(size * (logo.width / logo.height));
+---
+
+<Image class="logo" src={logo} alt="" width={width} height={size} densities={[1, 2]} loading="eager" />

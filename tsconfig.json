@@ -19,6 +19,7 @@
   ],
   "exclude": [
     "example",
-    "supabase/functions"
+    "supabase/functions",
+    "website"
   ]
 }

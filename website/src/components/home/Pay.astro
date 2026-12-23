@@ -1,0 +1,194 @@
+---
+import Icon from '../Icon.astro';
+import Photo from '../Photo.astro';
+---
+
+<section class="sec pay">
+  <i data-cord class="cord-l cord-top" aria-hidden="true"></i>
+  <i data-cord class="cord-l cord-bot" aria-hidden="true"></i>
+  <div class="wrap grid">
+    <div class="words">
+      <h2 data-stretch>
+        <span class="line">Cash or</span>
+        <span class="line" style="--i:1">MoMo? You</span>
+        <span class="line" style="--i:2">choose.</span>
+      </h2>
+      <fieldset data-rise>
+        <legend>See how each way to pay works</legend>
+        <label>
+          <input type="radio" name="pay" value="cash" checked />
+          <Icon name="shopping-bag" size={22} />
+          Cash
+        </label>
+        <label>
+          <input type="radio" name="pay" value="online" />
+          <Icon name="credit-card" size={22} />
+          Online
+        </label>
+        <span class="rocker" aria-hidden="true"></span>
+      </fieldset>
+      <div class="details">
+        <div class="cash">
+          <h3>Cash on delivery</h3>
+          <p>Pay when you meet the vendor. Check the item first, then hand over the cash.</p>
+        </div>
+        <div class="online">
+          <h3>Pay online</h3>
+          <p>Once the vendor accepts your order, pay securely through Paystack with mobile money or card.</p>
+        </div>
+      </div>
+    </div>
+    <div class="photos" data-rise>
+      <Photo name="pay-cod" sizes="(min-width: 900px) 600px, 90vw" />
+      <div class="over"><Photo name="pay-online" sizes="(min-width: 900px) 600px, 90vw" /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  fieldset {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 440px;
+    margin: 20px 0 18px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--mist);
+  }
+
+  legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    border-radius: var(--pill);
+    font-size: 1.05rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  label:has(:checked) {
+    color: var(--white);
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .rocker {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: calc(50% - 8px);
+    border-radius: var(--pill);
+    background: var(--violet);
+    transition: translate 0.7s var(--spring);
+  }
+
+  .pay:has([value='online']:checked) .rocker {
+    translate: 100% 0;
+  }
+
+  .details {
+    display: grid;
+    max-width: 29rem;
+  }
+
+  .details > div {
+    grid-area: 1 / 1;
+    transition: opacity 0.35s ease, translate 0.6s var(--out), visibility 0.35s;
+  }
+
+  .details h3 {
+    margin-bottom: 8px;
+  }
+
+  .details p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+  }
+
+  .pay:has([value='cash']:checked) .online,
+  .pay:has([value='online']:checked) .cash {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 20px;
+  }
+
+  .photos {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    background: var(--mist);
+  }
+
+  .over {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.9s var(--in-out);
+  }
+
+  .over :global(img) {
+    object-position: 22% 50%;
+    scale: 1.2;
+    transition: scale 1.2s var(--out);
+  }
+
+  .pay:has([value='online']:checked) .over {
+    clip-path: inset(0);
+  }
+
+  .pay:has([value='online']:checked) .over :global(img) {
+    scale: 1;
+  }
+
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 72px;
+    }
+
+    fieldset {
+      margin-block: 44px 32px;
+    }
+
+    label {
+      min-height: 68px;
+      font-size: 1.2rem;
+    }
+
+    .photos {
+      aspect-ratio: 1;
+    }
+  }
+</style>

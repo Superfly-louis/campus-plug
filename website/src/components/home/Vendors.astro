@@ -1,0 +1,256 @@
+---
+import { isSet, sellHref, site } from '../../config';
+import Button from '../Button.astro';
+import Photo from '../Photo.astro';
+
+const steps = ['Apply', 'Get approved by our team', 'List your products and start selling'];
+---
+
+<section class="vendors" id="vendors">
+  <div class="awning" data-in aria-hidden="true">
+    {Array.from({ length: 16 }, (_, i) => <i style={`--i:${i}`}></i>)}
+  </div>
+  <div class="wrap grid">
+    <div class="words">
+      <h2 data-stretch>
+        <span class="line">Turn your</span>
+        <span class="line" style="--i:1">side hustle</span>
+        <span class="line" style="--i:2">into a shop</span>
+      </h2>
+      <ol>
+        {steps.map((step, i) => <li data-rise style={`--d:${i * 90}ms`}><span>{i + 1}</span>{step}</li>)}
+      </ol>
+      <p class="paid">
+        Online payments are settled to you through Paystack. {isSet(site.commissionText) && site.commissionText}
+      </p>
+      <Button href={sellHref}>Apply to sell</Button>
+    </div>
+    <div class="front" data-in>
+      <div class="photo"><Photo name="vendors" sizes="(min-width: 900px) 620px, 90vw" /></div>
+      <div class="sign" aria-hidden="true">
+        <div class="card"><b>Closed</b><b class="open">Open</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vendors {
+    position: relative;
+    z-index: 1;
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .awning {
+    display: flex;
+    height: 64px;
+    overflow: hidden;
+    padding-bottom: 6px;
+  }
+
+  .awning i {
+    flex: 1;
+    border-radius: 0 0 40px 40px;
+    background: var(--lime);
+    transform-origin: top;
+    transition: scale 1.1s var(--spring) calc(var(--i) * 35ms);
+  }
+
+  .awning i:nth-child(even) {
+    background: var(--white);
+  }
+
+  :global(.js) .awning:not(.in) i {
+    scale: 1 0.12;
+  }
+
+  .grid {
+    display: grid;
+    gap: 28px;
+    padding-block: 28px 48px;
+  }
+
+  ol {
+    margin: 20px 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-block: 10px;
+    border-bottom: 1.5px solid rgb(255 255 255 / 0.28);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  li span {
+    color: var(--lime);
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 900;
+    line-height: 1;
+    min-width: 1.1em;
+  }
+
+  .paid {
+    max-width: 28rem;
+    margin-bottom: 28px;
+  }
+
+  .vendors :global(.knob) {
+    background: var(--ink);
+  }
+
+  .vendors :global(:focus-visible) {
+    outline-color: var(--white);
+  }
+
+  .front {
+    position: relative;
+  }
+
+  .photo {
+    overflow: hidden;
+    aspect-ratio: 1.05;
+    border-radius: var(--radius);
+  }
+
+  .photo :global(img) {
+    object-position: 62% 50%;
+    transition: scale 1.6s var(--out);
+  }
+
+  :global(.js) .front:not(.in) .photo :global(img) {
+    scale: 1.25;
+  }
+
+  /* Shop sign: turns from Closed to Open as the section arrives, then swings */
+  .sign {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    width: 120px;
+    perspective: 700px;
+    transform-origin: 50% -40px;
+    animation: swing 4.5s ease-in-out infinite alternate;
+  }
+
+  .sign::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    border: 3px solid var(--white);
+    border-radius: 8px 0 0;
+    border-right: 0;
+    border-bottom: 0;
+    translate: -50% 0;
+    rotate: 45deg;
+  }
+
+  .card {
+    display: grid;
+    transform-style: preserve-3d;
+    transform: rotateX(180deg);
+    transition: transform 1.2s var(--spring) 0.5s;
+  }
+
+  .card b {
+    grid-area: 1 / 1;
+    padding: 16px 0 18px;
+    border-radius: 18px;
+    background: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: center;
+    backface-visibility: hidden;
+  }
+
+  .card .open {
+    background: var(--lime);
+    color: var(--ink);
+    transform: rotateX(180deg);
+  }
+
+  :global(.js) .front:not(.in) .card {
+    transform: none;
+  }
+
+  @keyframes swing {
+    from {
+      rotate: -4deg;
+    }
+
+    to {
+      rotate: 4deg;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .awning i:nth-child(n + 9) {
+      display: none;
+    }
+
+    .sign {
+      top: 14px;
+      left: auto;
+      right: 12px;
+    }
+
+    .sign::before {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .awning {
+      height: 120px;
+    }
+
+    .awning i {
+      border-radius: 0 0 60px 60px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 72px;
+      padding-block: 100px var(--sec);
+    }
+
+    li {
+      align-items: center;
+      gap: 18px;
+      padding-block: 14px;
+      font-size: 1.25rem;
+    }
+
+    li span {
+      font-size: 2.2rem;
+    }
+
+    .photo {
+      aspect-ratio: 0.98;
+    }
+
+    .sign {
+      top: -34px;
+      left: -40px;
+      width: 220px;
+    }
+
+    .card b {
+      font-size: 2.5rem;
+    }
+  }
+</style>

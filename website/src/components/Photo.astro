@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import { imageAlts, type PhotoName } from '../content/imageAlts';
+import { getPhoto } from '../lib/photos';
+
+interface Props {
+  name: PhotoName;
+  sizes: string;
+  widths?: number[];
+  eager?: boolean;
+  alt?: string;
+}
+
+const { name, sizes, widths = [360, 560, 800, 1024], eager = false, alt = imageAlts[name] } = Astro.props;
+const image = getPhoto(name);
+---
+
+{
+  image && (
+    <Picture
+      src={image}
+      alt={alt}
+      formats={['avif', 'webp']}
+      widths={widths.filter((width) => width <= image.width)}
+      sizes={sizes}
+      quality={60}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      pictureAttributes={{ class: 'pic' }}
+    />
+  )
+}

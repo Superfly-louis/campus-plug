@@ -1,0 +1,295 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const links = [
+  { href: '/#shop', label: 'Shop' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/#vendors', label: 'Sell' },
+  { href: '/support', label: 'Support' },
+];
+---
+
+<div class="nav">
+  <div class="bar">
+    <a class="wordmark" href="/" aria-label="Campus Plug home">
+      <Logo size={38} />
+      <span>Campus<b>Plug</b></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <span class="marker" aria-hidden="true"></span>
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <div class="end">
+      <a class="cta" href="/#get">Get the app</a>
+      <button class="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
+        <i></i><i></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<dialog id="menu" aria-label="Menu">
+  <button class="menu-close" type="button" aria-label="Close menu"><Icon name="x" size={26} /></button>
+  <nav aria-label="Menu">
+    {links.map((link, i) => <a href={link.href} style={`--i:${i}`}>{link.label}</a>)}
+    <a class="menu-get" href="/#get" style={`--i:${links.length}`}>Get the app</a>
+  </nav>
+</dialog>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 8px 8px auto;
+    z-index: 50;
+    view-transition-name: nav;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding: 8px 8px 8px 14px;
+    border-radius: var(--pill);
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: 0 0 0 1px rgb(227 220 247 / 0.8);
+    transition:
+      max-width 0.8s var(--out),
+      background-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+
+  .scrolled .bar {
+    max-width: 860px;
+    background: rgb(255 255 255 / 0.96);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 16px 40px -16px rgb(68 32 201 / 0.35);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 850;
+    font-stretch: 105%;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .wordmark span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .wordmark b {
+    color: var(--violet);
+    font-weight: inherit;
+  }
+
+  .wordmark :global(.logo) {
+    transition: rotate 0.7s var(--spring);
+    transform-origin: 60% 90%;
+  }
+
+  .wordmark:hover :global(.logo) {
+    rotate: -12deg;
+  }
+
+  .links {
+    position: relative;
+    display: none;
+  }
+
+  .links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .marker {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60px;
+    border-radius: var(--pill);
+    background: var(--mist);
+    opacity: 0;
+    transition:
+      translate 0.45s var(--out),
+      width 0.45s var(--out),
+      opacity 0.25s ease;
+  }
+
+  .end {
+    display: flex;
+    gap: 6px;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding-inline: 18px;
+    border-radius: var(--pill);
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 650;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .cta:hover {
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .menu-open {
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--mist);
+    cursor: pointer;
+  }
+
+  .menu-open i {
+    width: 20px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 96px var(--gutter) 32px;
+    border: 0;
+    background: var(--violet);
+    color: var(--white);
+    clip-path: circle(0% at calc(100% - 43px) 43px);
+    transition:
+      clip-path 0.7s var(--in-out),
+      display 0.7s allow-discrete,
+      overlay 0.7s allow-discrete;
+  }
+
+  dialog[open] {
+    clip-path: circle(150% at calc(100% - 43px) 43px);
+  }
+
+  @starting-style {
+    dialog[open] {
+      clip-path: circle(0% at calc(100% - 43px) 43px);
+    }
+  }
+
+  dialog::backdrop {
+    background: none;
+  }
+
+  .menu-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  dialog nav {
+    display: grid;
+    gap: 4px;
+  }
+
+  dialog nav a {
+    padding-block: 8px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 10.5vw, 4rem);
+    font-weight: 850;
+    font-stretch: 100%;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    word-spacing: -0.1em;
+    text-decoration: none;
+  }
+
+  dialog[open] nav a {
+    animation: slot-in 0.8s var(--out) calc(0.18s + var(--i) * 60ms) both;
+  }
+
+  dialog nav .menu-get {
+    color: var(--lime);
+  }
+
+  dialog :focus-visible {
+    outline-color: var(--lime);
+  }
+
+  @keyframes slot-in {
+    from {
+      font-stretch: 50%;
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .cta {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .nav {
+      inset: 18px 12px auto;
+    }
+
+    .bar {
+      padding-left: 22px;
+      background: rgb(255 255 255 / 0);
+      box-shadow: none;
+    }
+
+    .wordmark {
+      font-size: 1.2rem;
+    }
+
+    .links {
+      display: flex;
+    }
+
+    .menu-open {
+      display: none;
+    }
+  }
+</style>

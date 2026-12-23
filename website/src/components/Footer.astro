@@ -1,0 +1,187 @@
+---
+import { isSet, site } from '../config';
+
+const year = new Date().getFullYear();
+const groups = [
+  {
+    title: 'App',
+    links: [
+      { href: '/#shop', label: 'What you can buy' },
+      { href: '/#how', label: 'How it works' },
+      { href: '/#vendors', label: 'Sell on Campus Plug' },
+      { href: '/#get', label: 'Get the app' },
+    ],
+  },
+  {
+    title: 'Help',
+    links: [
+      { href: '/support', label: 'Support' },
+      { href: '/delete-account', label: 'Delete account' },
+      { href: '/privacy', label: 'Privacy' },
+      { href: '/terms', label: 'Terms' },
+    ],
+  },
+];
+---
+
+<div class="foot">
+  <div class="wrap top">
+    <p class="line-up">The marketplace for buyers and student vendors at {site.launchCampus}.</p>
+    <nav aria-label="Footer">
+      {
+        groups.map((group) => (
+          <div>
+            <p class="title">{group.title}</p>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+  <p class="wrap small">
+    <span>© {year} {isSet(site.legalName) ? site.legalName : site.siteName}</span>
+    {isSet(site.supportEmail) && <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>}
+  </p>
+  <p class="giant" aria-hidden="true" data-in>
+    {[...'CampusPlug'].map((letter, i) => <span class:list={{ plug: i > 5 }} style={`--i:${i}`}>{letter}</span>)}
+  </p>
+</div>
+
+<style>
+  .foot {
+    position: relative;
+    overflow: clip;
+    padding-top: 40px;
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .top {
+    display: grid;
+    gap: 32px;
+  }
+
+  .line-up {
+    max-width: 24ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 6vw, 2.1rem);
+    font-weight: 750;
+    font-stretch: 100%;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    word-spacing: -0.08em;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+  }
+
+  .title {
+    margin: 0 0 4px;
+    color: var(--lime);
+    font-weight: 650;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    font-weight: 500;
+    text-decoration: none;
+    background: linear-gradient(var(--lime), var(--lime)) 0 calc(50% + 0.75em) / 0 2px no-repeat;
+    transition: background-size 0.4s var(--out);
+  }
+
+  a:hover {
+    background-size: 100% 2px;
+  }
+
+  :focus-visible {
+    outline-color: var(--lime);
+  }
+
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 48px;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+
+  .giant {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0 0;
+    padding-bottom: 0.2em;
+    font-family: var(--font-display);
+    font-size: min(11.2vw, 9.5rem);
+    font-weight: 900;
+    font-stretch: 100%;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .giant span {
+    transition:
+      translate 1s var(--spring) calc(var(--i) * 45ms),
+      font-stretch 0.5s var(--out),
+      color 0.3s ease;
+  }
+
+  .giant .plug {
+    color: var(--lime);
+  }
+
+  :global(.js) .giant:not(.in) span {
+    translate: 0 105%;
+  }
+
+  .giant span:hover {
+    font-stretch: 150%;
+  }
+
+  @media (min-width: 900px) {
+    .foot {
+      padding-top: 110px;
+    }
+
+    .top {
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+    }
+
+    .giant {
+      font-size: 13.7vw;
+      font-stretch: 105%;
+    }
+
+    nav {
+      grid-template-columns: auto auto;
+      gap: 88px;
+    }
+
+    a {
+      min-height: 38px;
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+:root {
+  --white: #ffffff;
+  --mist: #f4f1ff;
+  --line: #e3dcf7;
+  --ink: #15101f;
+  --ink-soft: #5c5570;
+  --violet: #5b33ee;
+  --violet-deep: #4420c9;
+  --violet-soft: #a48cff;
+  --lime: #b5f94d;
+  --lime-deep: #9be52b;
+
+  --font-display: 'Anybody Variable', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --content: 1240px;
+  --gutter: 16px;
+  --sec: 88px;
+  --radius: 24px;
+  --pill: 999px;
+
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gutter: 24px;
+    --sec: 96px;
+    --radius: 28px;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gutter: 56px;
+    --sec: 150px;
+    --radius: 40px;
+  }
+}

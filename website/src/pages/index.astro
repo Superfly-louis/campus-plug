@@ -1,0 +1,37 @@
+---
+import GetApp from '../components/home/GetApp.astro';
+import Hero from '../components/home/Hero.astro';
+import How from '../components/home/How.astro';
+import Pay from '../components/home/Pay.astro';
+import Reel from '../components/home/Reel.astro';
+import Shop from '../components/home/Shop.astro';
+import Trust from '../components/home/Trust.astro';
+import Vendors from '../components/home/Vendors.astro';
+import { site } from '../config';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title={site.siteName}
+  description="Buy, sell and support local at Central University Ghana. Find food, fashion, services and more from students and local vendors."
+>
+  <svg class="cord" aria-hidden="true">
+    <path class="wire" data-wire></path>
+    <path class="shine" data-wire></path>
+    <g class="tip">
+      <rect x="-15" y="56" width="9" height="32" rx="4" fill="#4420c9"></rect>
+      <rect x="6" y="56" width="9" height="32" rx="4" fill="#4420c9"></rect>
+      <rect x="-9" y="-4" width="18" height="24" rx="6" fill="#4420c9"></rect>
+      <path class="head" d="M-28 62V38a28 28 0 0 1 56 0v24z"></path>
+      <path d="M-20 54V38a20 20 0 0 1 10-17" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"></path>
+    </g>
+  </svg>
+  <Hero />
+  <Shop />
+  <How />
+  <Pay />
+  <Reel />
+  <Vendors />
+  <Trust />
+  <GetApp />
+</Base>

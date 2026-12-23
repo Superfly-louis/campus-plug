@@ -1,0 +1,56 @@
+---
+import Button from '../components/Button.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="That Campus Plug page does not exist." noindex>
+  <section class="wrap lost">
+    <svg viewBox="0 0 520 190" role="img" aria-label="A plug pulled out of its socket">
+      <path class="lead" d="M-60 150C40 150 40 95 130 95" fill="none" stroke="#5b33ee" stroke-width="14" stroke-linecap="round"></path>
+      <g class="plug">
+        <rect x="222" y="68" width="60" height="15" rx="7" fill="#4420c9"></rect>
+        <rect x="222" y="107" width="60" height="15" rx="7" fill="#4420c9"></rect>
+        <path d="M232 45h-46a50 50 0 0 0 0 100h46z" fill="#b5f94d"></path>
+        <rect x="112" y="80" width="34" height="30" rx="9" fill="#4420c9"></rect>
+      </g>
+      <rect x="380" y="25" width="120" height="140" rx="30" fill="#e3dcf7"></rect>
+      <rect x="380" y="68" width="16" height="15" rx="5" fill="#a48cff"></rect>
+      <rect x="380" y="107" width="16" height="15" rx="5" fill="#a48cff"></rect>
+    </svg>
+    <h1>This page is unplugged.</h1>
+    <p class="sub">The link may be old, or the address may be mistyped.</p>
+    <Button href="/">Back to home</Button>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    padding-block: 112px var(--sec);
+  }
+
+  svg {
+    width: min(100%, 520px);
+    margin-bottom: 36px;
+    overflow: visible;
+  }
+
+  .plug,
+  .lead {
+    animation: tug 2.6s var(--in-out) infinite alternate;
+  }
+
+  h1 {
+    max-width: 11ch;
+    font-size: clamp(2.6rem, 11vw, 6rem);
+  }
+
+  .sub {
+    margin: 20px 0 28px;
+  }
+
+  @keyframes tug {
+    to {
+      translate: 46px 0;
+    }
+  }
+</style>

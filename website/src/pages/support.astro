@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import FaqItem from '../components/FaqItem.astro';
+import { site } from '../config';
+
+const whatsappHref = `https://wa.me/${site.whatsappNumber}`;
+---
+
+<Base title="Support" description="Contact Campus Plug by email or WhatsApp, and read safety tips for buyers and vendors.">
+  <article class="legal wrap">
+    <h1>Support</h1>
+    <p class="updated">Last updated: {site.lastUpdated}</p>
+    <p>Contact us by email or WhatsApp. This site has no contact form.</p>
+
+    <div class="cards">
+      <Card>
+        <h2>Email</h2>
+        <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
+      </Card>
+      <Card>
+        <h2>WhatsApp</h2>
+        <p><a href={whatsappHref}>{site.whatsappNumber}</a></p>
+      </Card>
+    </div>
+
+    <h2>What to include</h2>
+    <ul>
+      <li>The email address on your Campus Plug account.</li>
+      <li>Whether you are a buyer or a vendor.</li>
+      <li>The order, if your question is about an order.</li>
+      <li>What happened, and what you want us to do.</li>
+    </ul>
+    <p>We aim to reply {site.supportResponseTime}.</p>
+
+    <h2>Buyers</h2>
+    <div class="faq">
+      <FaqItem question="How do I pay?">
+        <p>Pay cash when you meet the vendor, or pay online through Paystack with mobile money or card after the vendor accepts the order.</p>
+      </FaqItem>
+      <FaqItem question="Can I cancel a paid order in the app?">
+        <p>No. Once an order is paid, contact support. Refunds are handled case by case.</p>
+      </FaqItem>
+    </div>
+
+    <h2>Vendors</h2>
+    <div class="faq">
+      <FaqItem question="When can I sell?">
+        <p>After you apply and our team approves your shop. You can then list products and start selling.</p>
+      </FaqItem>
+      <FaqItem question="How do online payments reach me?">
+        <p>Online payments are settled to the vendor through Paystack. {site.commissionText}</p>
+      </FaqItem>
+    </div>
+
+    <h2>Stay safe</h2>
+    <ul>
+      <li>Meet in a public place on campus.</li>
+      <li>Check the item before you pay.</li>
+      <li>Keep chat and orders inside the app.</li>
+      <li>Report harassment, fraud, or a problem with an order.</li>
+    </ul>
+
+    <h2>More</h2>
+    <p>
+      <a href="/privacy">Privacy Policy</a>,
+      <a href="/terms">Terms of Use</a>,
+      and <a href="/delete-account">Delete account</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .cards,
+  .faq {
+    display: grid;
+    gap: 12px;
+    margin-block: 24px;
+  }
+
+  .cards h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+
+  .cards a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 768px) {
+    .cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

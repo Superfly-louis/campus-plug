@@ -1,0 +1,300 @@
+---
+import { site } from '../../config';
+import Button from '../Button.astro';
+import Photo from '../Photo.astro';
+
+const live = site.stores.android || site.stores.ios;
+---
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="copy">
+      <h1>
+        <span class="word" style="--i:0">Your</span>
+        <span class="word" style="--i:1">campus,</span>
+        <span class="word on" style="--i:2">plugged in.</span>
+      </h1>
+      <p class="lede">
+        Order lunch, find an outfit, get your hair done. Buy from students and local vendors at {site.launchCampus}, all in one app.
+      </p>
+      <div class="actions">
+        <Button href="#get">Get the app</Button>
+        <Button href="#vendors" variant="plain">Start selling</Button>
+      </div>
+      {!live && <p class="note">Coming to Android and iPhone.</p>}
+    </div>
+
+    <div class="stage">
+      <div class="plug">
+        <div class="prongs" aria-hidden="true"><i></i><i></i></div>
+        <div class="body">
+          <Photo name="hero" eager sizes="(min-width: 900px) 440px, 80vw" />
+        </div>
+        <div class="collar" aria-hidden="true"></div>
+        <i data-cord class="start" aria-hidden="true"></i>
+      </div>
+      <div class="device">
+        <Photo name="app-home" eager sizes="200px" widths={[220, 440]} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: 88px 28px;
+  }
+
+  .grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  h1 {
+    font-size: clamp(2.45rem, 11vw, 3.4rem);
+    font-stretch: 112%;
+    line-height: 1.04;
+  }
+
+  .word {
+    display: block;
+    white-space: nowrap;
+    animation: open-word 1.1s var(--out) calc(var(--i) * 110ms) both;
+  }
+
+  /* The last line arrives switched off, then powers on once the plug lands */
+  .on {
+    animation: power 1.5s var(--out) 0.22s both;
+  }
+
+  .lede {
+    max-width: 30rem;
+    margin: 14px 0 18px;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    animation: up 0.9s var(--out) 0.35s both;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    animation: up 0.9s var(--out) 0.45s both;
+  }
+
+  .note {
+    margin: 16px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    animation: up 0.9s var(--out) 0.55s both;
+  }
+
+  .stage {
+    position: relative;
+    width: min(92%, 300px);
+    margin-inline: auto;
+    padding-top: 28px;
+    animation: land 1.3s var(--spring) 0.15s both;
+  }
+
+  .plug {
+    position: relative;
+    transform: translate(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -10px));
+    transition: transform 0.9s var(--out);
+  }
+
+  .prongs {
+    position: absolute;
+    inset: -36px 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 27%;
+  }
+
+  .prongs i {
+    width: 11%;
+    height: 48px;
+    border-radius: 40px 40px 0 0;
+    background: linear-gradient(90deg, var(--violet-soft), var(--violet) 40%, var(--violet-deep));
+    transform-origin: bottom;
+    animation: prong 0.9s var(--spring) 0.75s both;
+  }
+
+  .prongs i + i {
+    animation-delay: 0.85s;
+  }
+
+  .body {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.7;
+    border: 12px solid var(--lime);
+    border-radius: 40px 40px 50% 50% / 34px 34px 42% 42%;
+    background: var(--lime);
+  }
+
+  .body :global(img) {
+    object-position: 41% 0;
+    animation: settle 1.8s var(--out) 0.15s both;
+  }
+
+  .collar {
+    position: relative;
+    z-index: -1;
+    width: 22%;
+    height: 46px;
+    margin: -14px auto 0;
+    border-radius: 6px 6px 18px 18px;
+    background: linear-gradient(90deg, var(--violet-soft), var(--violet) 40%, var(--violet-deep));
+  }
+
+  .start {
+    bottom: 6px;
+    left: 50%;
+  }
+
+  .device {
+    position: absolute;
+    bottom: 18px;
+    left: auto;
+    right: 0;
+    width: 36%;
+    transform: translate(calc(var(--mx, 0) * 34px), calc(var(--my, 0) * 24px)) rotate(-5deg);
+    transition: transform 0.9s var(--out);
+  }
+
+  @keyframes open-word {
+    from {
+      font-stretch: 50%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes power {
+    0% {
+      font-stretch: 50%;
+      color: var(--line);
+      opacity: 0;
+    }
+
+    35% {
+      font-stretch: 58%;
+      color: var(--line);
+      opacity: 1;
+    }
+
+    50% {
+      color: var(--violet);
+    }
+
+    56% {
+      color: var(--line);
+    }
+
+    64%,
+    100% {
+      color: var(--violet);
+    }
+  }
+
+  .on {
+    color: var(--violet);
+  }
+
+  @keyframes up {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+      translate: 0 160px;
+      rotate: 9deg;
+    }
+  }
+
+  @keyframes prong {
+    from {
+      scale: 1 0;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      scale: 1.35;
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 899px) {
+    h1 {
+      font-size: clamp(3.1rem, 8.6vw, 4.2rem);
+    }
+
+    .stage {
+      width: min(70%, 380px);
+    }
+
+    .prongs {
+      inset: -64px 0 auto;
+    }
+
+    .prongs i {
+      height: 88px;
+    }
+
+    .device {
+      right: auto;
+      left: -22%;
+      width: 40%;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: clamp(120px, 17vh, 170px) var(--sec);
+    }
+
+    .grid {
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 7.3vw, 7rem);
+      font-stretch: 118%;
+      line-height: 1.02;
+    }
+
+    .lede {
+      margin-block: 32px;
+      font-size: 1.25rem;
+    }
+
+    .stage {
+      width: min(80%, 400px);
+      margin-inline: auto 0;
+      margin-top: 60px;
+      padding-top: 0;
+    }
+
+    .prongs {
+      inset: -78px 0 auto;
+    }
+
+    .prongs i {
+      height: 110px;
+    }
+
+    .device {
+      right: auto;
+      left: -27%;
+      bottom: 26px;
+      width: 42%;
+    }
+  }
+</style>

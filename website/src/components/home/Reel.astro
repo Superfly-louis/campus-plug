@@ -1,0 +1,65 @@
+---
+import Photo from '../Photo.astro';
+---
+
+<section class="reel" aria-label="Campus Plug through the day">
+  <p class="track">
+    <span>Order between lectures</span>
+    <span class="shot"><Photo name="promo-food" sizes="420px" widths={[420, 800]} /></span>
+    <span>meet up on campus</span>
+    <span class="shot wide"><Photo name="cta-bg" sizes="560px" widths={[560, 1024]} /></span>
+    <span>back before class</span>
+  </p>
+</section>
+
+<style>
+  .reel {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding-block: 12px var(--sec);
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    width: max-content;
+    margin: 0;
+    padding-inline: var(--gutter);
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 12vw, 9rem);
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    word-spacing: -0.12em;
+    white-space: nowrap;
+    will-change: translate;
+  }
+
+  .shot {
+    overflow: hidden;
+    width: 2.7em;
+    height: 1.75em;
+    border-radius: 0.4em;
+  }
+
+  .wide {
+    width: 3.6em;
+  }
+
+  .shot :global(img) {
+    object-position: 60% 30%;
+  }
+
+  .wide :global(img) {
+    object-position: 50% 60%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reel {
+      overflow-x: auto;
+    }
+  }
+</style>
