@@ -1,11 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
+import { absoluteUrl, breadcrumbNode, webPageNode } from '../lib/seo';
+
+const description = 'How Campus Plug collects, uses, and deletes personal data for the campus marketplace app.';
+const pageUrl = absoluteUrl('/privacy/');
 ---
 
 <Base
   title="Privacy Policy"
-  description="How Campus Plug collects, uses, and deletes personal data for the campus marketplace app."
+  description={description}
+  jsonLd={[
+    webPageNode({ url: pageUrl, title: `Privacy Policy · ${site.siteName}`, description }),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Privacy Policy', path: '/privacy/' },
+    ]),
+  ]}
 >
   <article class="legal wrap">
     <h1>Privacy Policy</h1>

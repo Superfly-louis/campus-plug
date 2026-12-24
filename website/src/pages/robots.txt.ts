@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { site } from '../config';
 
 export const GET: APIRoute = () => {
-  const lines = ['User-agent: *', 'Allow: /'];
+  const lines = ['User-agent: *', 'Allow: /', 'Disallow: /404'];
 
   try {
     const origin = new URL(site.siteUrl).origin;

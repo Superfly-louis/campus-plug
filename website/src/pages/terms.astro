@@ -1,11 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
+import { absoluteUrl, breadcrumbNode, webPageNode } from '../lib/seo';
+
+const description = 'The rules for buying and selling on Campus Plug, including orders, payments, and account use.';
+const pageUrl = absoluteUrl('/terms/');
 ---
 
 <Base
   title="Terms of Use"
-  description="The rules for buying and selling on Campus Plug, including orders, payments, and account use."
+  description={description}
+  jsonLd={[
+    webPageNode({ url: pageUrl, title: `Terms of Use · ${site.siteName}`, description }),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Terms of Use', path: '/terms/' },
+    ]),
+  ]}
 >
   <article class="legal wrap">
     <h1>Terms of Use</h1>

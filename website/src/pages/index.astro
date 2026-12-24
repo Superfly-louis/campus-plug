@@ -7,13 +7,27 @@ import Reel from '../components/home/Reel.astro';
 import Shop from '../components/home/Shop.astro';
 import Trust from '../components/home/Trust.astro';
 import Vendors from '../components/home/Vendors.astro';
-import { site } from '../config';
 import Base from '../layouts/Base.astro';
+import {
+  absoluteUrl,
+  defaultDescription,
+  faqNode,
+  homeFaqs,
+  mobileAppNode,
+  pageTitle,
+  webPageNode,
+} from '../lib/seo';
+import { site } from '../config';
+
+const title = pageTitle(site.siteName);
+const description = defaultDescription;
+const homeUrl = absoluteUrl('/');
 ---
 
 <Base
-  title={site.siteName}
-  description="Buy, sell and support local at Central University Ghana. Find food, fashion, services and more from students and local vendors."
+  title={title}
+  description={description}
+  jsonLd={[webPageNode({ url: homeUrl, title, description }), faqNode(homeFaqs), mobileAppNode()]}
 >
   <svg class="cord" aria-hidden="true">
     <path class="wire" data-wire></path>

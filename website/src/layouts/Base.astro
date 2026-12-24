@@ -2,6 +2,20 @@
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { site } from '../config';
+import {
+  absoluteUrl,
+  canonicalHref,
+  defaultGraph,
+  graphJsonLd,
+  locale,
+  ogImageAlt,
+  ogImageHeight,
+  ogImagePath,
+  ogImageWidth,
+  ogLocale,
+  pageTitle as formatTitle,
+  type JsonLd,
+} from '../lib/seo';
 import displayFont from '@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url';
 import '../styles/global.css';
 
@@ -9,44 +23,54 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  jsonLd?: JsonLd[];
 }
 
-const { title, description, noindex = false } = Astro.props;
-const pageTitle = title === site.siteName ? title : `${title} · ${site.siteName}`;
-
-let canonical: string | null = null;
-try {
-  canonical = new URL(Astro.url.pathname, site.siteUrl).href;
-} catch {
-  canonical = null;
-}
-
-const ogImage = canonical ? new URL('/og.png', canonical).href : '/og.png';
+const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const pageTitle = formatTitle(title);
+const canonical = noindex ? null : canonicalHref(Astro.url.pathname);
+const ogImage = absoluteUrl(ogImagePath);
+const sitemapHref = absoluteUrl('/sitemap-index.xml');
+const graph = noindex ? [] : [...defaultGraph(), ...jsonLd];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="application-name" content={site.siteName} />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="geo.region" content="GH" />
+    <meta name="geo.placename" content={site.launchCampus} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    {noindex && <meta name="robots" content="noindex" />}
-    <script type="application/ld+json" src="/schema.json"></script>
+    <link rel="sitemap" type="application/xml" href={sitemapHref} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <link rel="alternate" hreflang={locale} href={canonical} />}
+    {canonical && <link rel="alternate" hreflang="x-default" href={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={site.siteName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {graph.length > 0 && <script is:inline type="application/ld+json" set:html={graphJsonLd(graph)} />}
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>

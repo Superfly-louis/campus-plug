@@ -2,27 +2,63 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import FaqItem from '../components/FaqItem.astro';
-import { site } from '../config';
+import { isSet, site } from '../config';
+import { absoluteUrl, breadcrumbNode, faqNode, supportFaqs, webPageNode } from '../lib/seo';
 
-const whatsappHref = `https://wa.me/${site.whatsappNumber}`;
+const email = isSet(site.supportEmail) ? site.supportEmail : null;
+const whatsapp = isSet(site.whatsappNumber) ? site.whatsappNumber : null;
+const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : null;
+const pageUrl = absoluteUrl('/support/');
+const title = 'Support';
+const description = `Safety tips and answers for Campus Plug buyers and vendors at ${site.launchCampus}.`;
+const contactBits = [email && 'email', whatsapp && 'WhatsApp'].filter(Boolean);
 ---
 
-<Base title="Support" description="Contact Campus Plug by email or WhatsApp, and read safety tips for buyers and vendors.">
+<Base
+  title={title}
+  description={description}
+  jsonLd={[
+    webPageNode({ url: pageUrl, title: `${title} · ${site.siteName}`, description }),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Support', path: '/support/' },
+    ]),
+    faqNode(supportFaqs),
+  ]}
+>
   <article class="legal wrap">
     <h1>Support</h1>
     <p class="updated">Last updated: {site.lastUpdated}</p>
-    <p>Contact us by email or WhatsApp. This site has no contact form.</p>
+    {
+      contactBits.length > 0 ? (
+        <p>Contact us by {contactBits.join(' or ')}. This site has no contact form.</p>
+      ) : (
+        <p>This site has no contact form.</p>
+      )
+    }
 
-    <div class="cards">
-      <Card>
-        <h2>Email</h2>
-        <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
-      </Card>
-      <Card>
-        <h2>WhatsApp</h2>
-        <p><a href={whatsappHref}>{site.whatsappNumber}</a></p>
-      </Card>
-    </div>
+    {
+      (email || whatsapp) && (
+        <div class="cards">
+          {email && (
+            <Card>
+              <h2>Email</h2>
+              <p>
+                <a href={`mailto:${email}`}>{email}</a>
+              </p>
+            </Card>
+          )}
+          {whatsapp && whatsappHref && (
+            <Card>
+              <h2>WhatsApp</h2>
+              <p>
+                <a href={whatsappHref}>{whatsapp}</a>
+              </p>
+            </Card>
+          )}
+        </div>
+      )
+    }
 
     <h2>What to include</h2>
     <ul>
@@ -31,7 +67,7 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}`;
       <li>The order, if your question is about an order.</li>
       <li>What happened, and what you want us to do.</li>
     </ul>
-    <p>We aim to reply {site.supportResponseTime}.</p>
+    {isSet(site.supportResponseTime) && <p>We aim to reply {site.supportResponseTime}.</p>}
 
     <h2>Buyers</h2>
     <div class="faq">
@@ -49,7 +85,10 @@ const whatsappHref = `https://wa.me/${site.whatsappNumber}`;
         <p>After you apply and our team approves your shop. You can then list products and start selling.</p>
       </FaqItem>
       <FaqItem question="How do online payments reach me?">
-        <p>Online payments are settled to the vendor through Paystack. {site.commissionText}</p>
+        <p>
+          Online payments are settled to the vendor through Paystack.
+          {isSet(site.commissionText) ? ` ${site.commissionText}` : ''}
+        </p>
       </FaqItem>
     </div>
 
