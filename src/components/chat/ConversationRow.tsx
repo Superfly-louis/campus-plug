@@ -55,7 +55,7 @@ export function ConversationRow({
           <Text numberOfLines={1} style={[typography.bodyMedium, { flex: 1 }]}>
             {shown}
           </Text>
-          <Text style={[typography.caption, { color: unread ? colors.primary : colors.textMuted }]}>{time}</Text>
+          <Text style={[typography.caption, { color: unread ? colors.primaryInk : colors.textMuted }]}>{time}</Text>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
           {previewMine ? <ReceiptMarks state={receiptState(previewRead, online)} /> : null}

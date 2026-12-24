@@ -29,7 +29,7 @@ export function MessageComposer({
 
   return (
     <View style={{ gap: spacing.xs }}>
-      {hint ? <Text style={[typography.caption, { color: colors.warning }]}>{hint}</Text> : null}
+      {hint ? <Text style={[typography.caption, { color: colors.warningInk }]}>{hint}</Text> : null}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs }}>
         {onAddOrder ? (
           <Pressable

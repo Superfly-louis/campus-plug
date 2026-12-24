@@ -346,7 +346,7 @@ function BulkList({ userId, vendorId }: { userId: string; vendorId: string }) {
               <Text style={[typography.bodyMedium, { flex: 1 }]}>Product {index + 1}</Text>
               <IconButton
                 accessibilityLabel={`Remove product ${index + 1}`}
-                color="danger"
+                color="dangerInk"
                 disabled={busy}
                 name="x"
                 onPress={() => removeRow(row.id)}

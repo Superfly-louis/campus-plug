@@ -82,7 +82,7 @@ export function ImageCarousel({ images, accessibilityLabel = 'Product photos' }:
                 <Image source={{ uri }} contentFit="cover" style={{ width: '100%', height: '100%' }} />
               </Pressable>
             ) : (
-              <Icon name="package" color="lilac" />
+              <Icon name="package" color="lilacInk" />
             )}
           </View>
         ))}

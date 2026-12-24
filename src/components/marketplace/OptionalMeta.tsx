@@ -26,7 +26,7 @@ export function OptionalMeta({
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' }}>
       {rating != null ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xxs }}>
-          <Icon name="star" size={icon.sm} color="warning" />
+          <Icon name="star" size={icon.sm} color="warningInk" />
           <Text style={typography.caption}>{rating.toFixed(detailFractionDigits)}</Text>
         </View>
       ) : null}
@@ -35,7 +35,7 @@ export function OptionalMeta({
       ) : null}
       {distanceKm != null ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xxs }}>
-          <Icon name="map-pin" size={icon.sm} color="lilac" />
+          <Icon name="map-pin" size={icon.sm} color="lilacInk" />
           <Text style={typography.caption}>{distanceKm.toFixed(detailFractionDigits)} km</Text>
         </View>
       ) : null}
@@ -46,7 +46,7 @@ export function OptionalMeta({
           onPress={onToggleWishlist}
           hitSlop={spacing.xs}
         >
-          <Icon name="heart" size={icon.sm} color={wished ? 'primary' : 'textMuted'} />
+          <Icon name="heart" size={icon.sm} color={wished ? 'primaryInk' : 'textMuted'} />
         </Pressable>
       ) : null}
     </View>

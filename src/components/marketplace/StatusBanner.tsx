@@ -13,8 +13,8 @@ type StatusBannerProps = {
 
 const tones: Record<StatusTone, { icon: IconName; color: keyof Palette }> = {
   info: { icon: 'info', color: 'info' },
-  warning: { icon: 'triangle-alert', color: 'warning' },
-  danger: { icon: 'triangle-alert', color: 'danger' },
+  warning: { icon: 'triangle-alert', color: 'warningInk' },
+  danger: { icon: 'triangle-alert', color: 'dangerInk' },
 };
 
 export function StatusBanner({ tone, message }: StatusBannerProps) {

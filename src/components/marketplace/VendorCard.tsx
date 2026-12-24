@@ -113,7 +113,7 @@ export function VendorCard({
             {verified ? <VerifiedMark /> : null}
           </View>
           {categoryLabel ? (
-            <Text numberOfLines={1} style={[typography.caption, { color: colors.lilac }]}>
+            <Text numberOfLines={1} style={[typography.caption, { color: colors.lilacInk }]}>
               {categoryLabel}
             </Text>
           ) : null}

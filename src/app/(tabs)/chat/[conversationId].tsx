@@ -92,14 +92,14 @@ export default function ChatScreen() {
             </Text>
             {online || (isBuyer && summary) ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                {online ? <Text style={[typography.caption, { color: colors.primary }]}>Online</Text> : null}
+                {online ? <Text style={[typography.caption, { color: colors.primaryInk }]}>Online</Text> : null}
                 {isBuyer && summary ? (
                   <Pressable
                     accessibilityRole="link"
                     accessibilityLabel={`View ${name}`}
                     onPress={() => router.push({ pathname: '/shop/[id]', params: { id: summary.vendorId } })}
                   >
-                    <Text style={[typography.caption, { color: colors.lilac }]}>View shop</Text>
+                    <Text style={[typography.caption, { color: colors.lilacInk }]}>View shop</Text>
                   </Pressable>
                 ) : null}
               </View>

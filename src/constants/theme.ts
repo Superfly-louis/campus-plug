@@ -26,7 +26,11 @@ export type Palette = {
   periwinkle: string;
   border: string;
   primary: string;
+  // Ink colours are for text, icons, and thin outlines. The plain ones are for fills.
   primaryInk: string;
+  warningInk: string;
+  dangerInk: string;
+  lilacInk: string;
   primaryPressed: string;
   textOnPrimary: string;
   textPrimary: string;
@@ -40,6 +44,8 @@ export type Palette = {
   paper: string;
   ink: string;
   inkMuted: string;
+  inkDanger: string;
+  onVioletMuted: string;
   dot: string;
 };
 
@@ -56,6 +62,9 @@ const darkPalette: Palette = {
   border: '#2F3C8F',
   primary: primaryHex,
   primaryInk: primaryHex,
+  warningInk: '#FCCE51',
+  dangerInk: '#FF6B6B',
+  lilacInk: '#B07AEF',
   primaryPressed: '#9BDD34',
   textOnPrimary: '#101018',
   textPrimary: '#F5F5F5',
@@ -69,6 +78,8 @@ const darkPalette: Palette = {
   paper: '#FFFFFF',
   ink: '#3B1578',
   inkMuted: '#5C5670',
+  inkDanger: '#BE2C2C',
+  onVioletMuted: '#E6DEFB',
   dot: '#D5D0DE',
 };
 
@@ -82,6 +93,9 @@ const lightPalette: Palette = {
   periwinkle: '#5C5670',
   border: '#E4DEEF',
   primaryInk: '#3A6A10',
+  warningInk: '#855600',
+  dangerInk: '#BE2C2C',
+  lilacInk: '#743BBA',
   textPrimary: '#1B1233',
   textMuted: '#5C5670',
   primarySoft: withAlpha(primaryHex, 0.45),
@@ -261,13 +275,13 @@ function buildTheme(colors: Palette) {
       display: text(fontFamily.jakartaBold, 28, 34, colors.textPrimary),
       h1: text(fontFamily.jakartaBold, 24, 30, colors.textPrimary),
       h2: text(fontFamily.jakartaSemiBold, 18, 24, colors.textPrimary),
-      price: text(fontFamily.jakartaBold, 17, 22, colors.primary),
+      price: text(fontFamily.jakartaBold, 17, 22, colors.primaryInk),
       body: text(fontFamily.dmRegular, 15, 22, colors.textPrimary),
       bodyMedium: text(fontFamily.dmMedium, 15, 22, colors.textPrimary),
       button: text(fontFamily.dmSemiBold, 14, 20, colors.textPrimary),
       bodySmall: text(fontFamily.dmRegular, 13, 18, colors.textMuted),
       caption: text(fontFamily.dmRegular, 12, 16, colors.textMuted),
-      eyebrow: text(fontFamily.dmSemiBold, 12, 16, colors.lilac, {
+      eyebrow: text(fontFamily.dmSemiBold, 12, 16, colors.lilacInk, {
         letterSpacing: eyebrowLetterSpacing,
         textTransform: 'uppercase',
       }),

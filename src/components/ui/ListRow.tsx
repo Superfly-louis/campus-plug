@@ -61,7 +61,7 @@ export function ListRow({
           justifyContent: 'center',
         }}
       >
-        <Icon name={icon} color={highlighted ? 'textPrimary' : 'lilac'} />
+        <Icon name={icon} color={highlighted ? 'textPrimary' : 'lilacInk'} />
       </View>
       <View style={{ flex: 1, gap: spacing.xxs }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>

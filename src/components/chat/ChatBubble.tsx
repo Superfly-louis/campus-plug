@@ -33,15 +33,15 @@ export function ChatBubble({ body, time, mine, pending = false, failed = false, 
       >
         <Text style={[typography.body, { color: mine ? colors.paper : colors.textPrimary }]}>{body}</Text>
         <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: spacing.xxs, marginTop: spacing.xxs }}>
-          <Text style={[typography.caption, { color: mine ? colors.lilac : colors.textMuted }]}>
+          <Text style={[typography.caption, { color: mine ? colors.onVioletMuted : colors.textMuted }]}>
             {pending ? 'Sending' : time}
           </Text>
-          {mine && receipt ? <ReceiptMarks state={receipt} /> : null}
+          {mine && receipt ? <ReceiptMarks onViolet state={receipt} /> : null}
         </View>
       </View>
       {failed && onRetry ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Retry message" onPress={onRetry}>
-          <Text style={[typography.caption, { color: colors.danger }]}>Tap to retry</Text>
+          <Text style={[typography.caption, { color: colors.dangerInk }]}>Tap to retry</Text>
         </Pressable>
       ) : null}
     </View>

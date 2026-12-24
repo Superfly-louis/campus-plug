@@ -47,7 +47,7 @@ export function HighlightedTitle({
   return (
     <Text accessibilityRole="header" style={style}>
       {before}
-      <Text style={{ color: highlightColor ?? colors.primary }}>{match}</Text>
+      <Text style={{ color: highlightColor ?? colors.primaryInk }}>{match}</Text>
       {after}
     </Text>
   );

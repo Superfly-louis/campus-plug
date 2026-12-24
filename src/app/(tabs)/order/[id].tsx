@@ -91,7 +91,7 @@ function DetailRow({ icon: iconName, label, value }: { icon: IconName; label: st
           justifyContent: 'center',
         }}
       >
-        <Icon color="lilac" name={iconName} size={icon.sm} />
+        <Icon color="lilacInk" name={iconName} size={icon.sm} />
       </View>
       <View style={{ flex: 1, gap: spacing.xxs }}>
         <Text style={typography.caption}>{label}</Text>

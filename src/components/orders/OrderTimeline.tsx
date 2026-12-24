@@ -37,7 +37,7 @@ export function OrderTimeline({ status }: { status: DbOrderStatus }) {
         >
           <Icon name={declined ? 'x' : 'info'} size={icon.sm} color={declined ? 'paper' : 'textMuted'} />
         </View>
-        <Text style={[typography.bodyMedium, { flex: 1, color: declined ? colors.danger : colors.textPrimary }]}>
+        <Text style={[typography.bodyMedium, { flex: 1, color: declined ? colors.dangerInk : colors.textPrimary }]}>
           {meta.label}
         </Text>
       </View>

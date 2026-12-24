@@ -24,14 +24,14 @@ export function StatusPill({ status }: StatusPillProps) {
   const filled = status === 'pending' || status === 'preparing' || status === 'ready';
   const backgroundColor = status === 'pending' ? colors.warning : filled ? colors.violet : 'transparent';
   const borderColor =
-    status === 'completed' ? colors.primary : status === 'declined' || status === 'cancelled' ? colors.danger : backgroundColor;
+    status === 'completed' ? colors.primaryInk : status === 'declined' || status === 'cancelled' ? colors.dangerInk : backgroundColor;
   const textColor =
     status === 'pending'
       ? colors.textOnPrimary
       : status === 'completed'
-        ? colors.primary
+        ? colors.primaryInk
         : status === 'declined' || status === 'cancelled'
-          ? colors.danger
+          ? colors.dangerInk
           : colors.paper;
 
   return (
@@ -50,7 +50,7 @@ export function StatusPill({ status }: StatusPillProps) {
         gap: spacing.xxs,
       }}
     >
-      {status === 'completed' ? <Icon name="check" size={icon.sm} color="primary" /> : null}
+      {status === 'completed' ? <Icon name="check" size={icon.sm} color="primaryInk" /> : null}
       <Text style={[typography.button, { color: textColor }]}>{labels[status]}</Text>
     </View>
   );

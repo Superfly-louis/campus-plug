@@ -72,11 +72,11 @@ export default function VerifyEmailScreen() {
   return (
     <Screen paper scroll>
       <BrandWordmark tone="paper" />
-      <HighlightedTitle color={colors.ink} highlight="email">
+      <HighlightedTitle color={colors.ink} highlight="email" highlightColor={colors.violet}>
         Confirm your email
       </HighlightedTitle>
       <Text style={[typography.body, { color: colors.inkMuted }]}>Enter the code we sent to your email.</Text>
-      {formError ? <InlineError message={formError} /> : null}
+      {formError ? <InlineError message={formError} tone="paper" /> : null}
       <TextField
         error={codeError}
         keyboardType="number-pad"

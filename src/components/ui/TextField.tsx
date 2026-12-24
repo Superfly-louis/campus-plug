@@ -49,9 +49,9 @@ export function TextField({
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
   const paper = tone === 'paper';
-  const borderColor = error ? colors.danger : focused ? (paper ? colors.violet : colors.primary) : paper ? colors.dot : colors.border;
+  const borderColor = error ? colors.danger : focused ? (paper ? colors.violet : colors.primaryInk) : paper ? colors.dot : colors.border;
   const hint = error ?? helper;
-  const iconColor = paper ? (focused ? 'violet' : 'inkMuted') : focused ? 'primary' : 'lilac';
+  const iconColor = paper ? (focused ? 'violet' : 'inkMuted') : focused ? 'primaryInk' : 'lilacInk';
 
   return (
     <View style={{ gap: spacing.xs }}>
@@ -113,12 +113,12 @@ export function TextField({
               justifyContent: 'center',
             }}
           >
-            <Icon name={hidden ? 'eye' : 'eye-off'} color={paper ? 'inkMuted' : 'lilac'} />
+            <Icon name={hidden ? 'eye' : 'eye-off'} color={paper ? 'inkMuted' : 'lilacInk'} />
           </Pressable>
         ) : null}
       </View>
       {hint ? (
-        <Text style={[typography.caption, { color: error ? colors.danger : paper ? colors.inkMuted : colors.textMuted }]}>
+        <Text style={[typography.caption, { color: error ? (paper ? colors.inkDanger : colors.dangerInk) : paper ? colors.inkMuted : colors.textMuted }]}>
           {hint}
         </Text>
       ) : null}

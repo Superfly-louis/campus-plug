@@ -50,13 +50,13 @@ export function Button({
     outline: {
       fill: 'transparent',
       fillPressed: colors.primarySoft,
-      text: 'primary' as const,
-      border: colors.primary,
+      text: 'primaryInk' as const,
+      border: colors.primaryInk,
     },
     ghost: {
       fill: 'transparent',
       fillPressed: colors.surfaceAlt,
-      text: 'lilac' as const,
+      text: 'lilacInk' as const,
       border: 'transparent',
     },
     danger: {
@@ -68,8 +68,8 @@ export function Button({
     dangerOutline: {
       fill: 'transparent',
       fillPressed: colors.surfaceAlt,
-      text: 'danger' as const,
-      border: colors.danger,
+      text: 'dangerInk' as const,
+      border: colors.dangerInk,
     },
   }[variant];
   const inactive = disabled || loading;

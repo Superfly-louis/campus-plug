@@ -164,7 +164,7 @@ export default function ProductScreen() {
                   </Text>
                   {shopIsVerified(detail.vendor) ? <VerifiedMark /> : null}
                 </View>
-                <Text style={[typography.caption, { color: colors.lilac }]}>View shop</Text>
+                <Text style={[typography.caption, { color: colors.lilacInk }]}>View shop</Text>
               </View>
               <Icon color="periwinkle" name="chevron-right" />
             </Pressable>

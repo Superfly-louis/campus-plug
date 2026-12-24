@@ -233,7 +233,7 @@ function CashCharges({
         {!loading && owed > 0 ? (
           <View style={{ gap: spacing.sm }}>
             <StatusBanner message="This comes out of your next online payout." tone="warning" />
-            <Text style={[typography.display, { color: colors.warning }]}>{formatPesewas(owed)}</Text>
+            <Text style={[typography.display, { color: colors.warningInk }]}>{formatPesewas(owed)}</Text>
             <Text style={typography.bodyMedium}>
               {waiting.length === 1 ? '1 cash order is waiting.' : `${waiting.length} cash orders are waiting.`}
             </Text>
@@ -475,7 +475,7 @@ function ShopDashboard({
                     {cover ? (
                       <Image source={{ uri: cover }} contentFit="cover" style={{ width: '100%', height: '100%' }} />
                     ) : (
-                      <Icon color="lilac" name="package" />
+                      <Icon color="lilacInk" name="package" />
                     )}
                   </View>
                   <View style={{ flex: 1, gap: spacing.xs }}>

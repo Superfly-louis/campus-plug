@@ -31,7 +31,7 @@ export function EmptyState({ icon: iconName, title, body, actionLabel, onAction 
           ...shadows.glowLime,
         }}
       >
-        <Icon name={iconName} size={icon.lg} color="primary" />
+        <Icon name={iconName} size={icon.lg} color="primaryInk" />
       </View>
       <Text accessibilityRole="header" style={[typography.h2, { textAlign: 'center' }]}>
         {title}

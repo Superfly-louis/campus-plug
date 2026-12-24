@@ -55,7 +55,7 @@ export default function SignUpScreen() {
       <View style={{ alignItems: 'center', gap: spacing.sm }}>
         <BrandWordmark tone="paper" width={148} />
         <View style={{ alignSelf: 'stretch', gap: spacing.xxs }}>
-          <HighlightedTitle color={colors.ink} highlight="Campus Plug">
+          <HighlightedTitle color={colors.ink} highlight="Campus Plug" highlightColor={colors.violet}>
             Join Campus Plug
           </HighlightedTitle>
           <Text style={[typography.body, { color: colors.inkMuted }]}>
@@ -64,7 +64,7 @@ export default function SignUpScreen() {
         </View>
       </View>
       <View style={{ gap: spacing.md }}>
-        {formError ? <InlineError message={formError} /> : null}
+        {formError ? <InlineError message={formError} tone="paper" /> : null}
         <TextField
           autoCapitalize="words"
           autoComplete="name"

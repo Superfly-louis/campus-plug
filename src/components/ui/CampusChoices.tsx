@@ -47,16 +47,16 @@ export function CampusChoices({ value, onChange, error, tone = 'dark' }: CampusC
           opacity: pressed ? motion.pressedOpacity : 1,
         })}
       >
-        <Icon color={paper ? 'inkMuted' : 'lilac'} name="map-pin" size={icon.md} />
+        <Icon color={paper ? 'inkMuted' : 'lilacInk'} name="map-pin" size={icon.md} />
         <Text
           numberOfLines={1}
           style={[typography.body, { flex: 1, color: selected ? (paper ? colors.ink : colors.textPrimary) : paper ? colors.inkMuted : colors.textMuted }]}
         >
           {selected || 'Choose your campus'}
         </Text>
-        <Icon color={paper ? 'inkMuted' : 'lilac'} name="chevron-down" size={icon.sm} />
+        <Icon color={paper ? 'inkMuted' : 'lilacInk'} name="chevron-down" size={icon.sm} />
       </Pressable>
-      {error ? <Text style={[typography.caption, { color: colors.danger }]}>{error}</Text> : null}
+      {error ? <Text style={[typography.caption, { color: paper ? colors.inkDanger : colors.dangerInk }]}>{error}</Text> : null}
       <Modal animationType="slide" onRequestClose={() => setOpen(false)} transparent visible={open}>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <Pressable
@@ -91,7 +91,7 @@ export function CampusChoices({ value, onChange, error, tone = 'dark' }: CampusC
                     paddingHorizontal: spacing.md,
                     borderRadius: radius.lg,
                     borderWidth: layout.borderWidth,
-                    borderColor: active ? (paper ? colors.violet : colors.primary) : paper ? colors.dot : colors.border,
+                    borderColor: active ? (paper ? colors.violet : colors.primaryInk) : paper ? colors.dot : colors.border,
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -100,7 +100,7 @@ export function CampusChoices({ value, onChange, error, tone = 'dark' }: CampusC
                   })}
                 >
                   <Text style={[typography.bodyMedium, { color: paper ? colors.ink : colors.textPrimary }]}>{campus}</Text>
-                  {active ? <Icon color={paper ? 'violet' : 'primary'} name="check" size={icon.sm} /> : null}
+                  {active ? <Icon color={paper ? 'violet' : 'primaryInk'} name="check" size={icon.sm} /> : null}
                 </Pressable>
               );
             })}

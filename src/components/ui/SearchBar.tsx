@@ -38,7 +38,7 @@ export function SearchBar({
         gap: spacing.xs,
       }}
     >
-      <Icon name="search" color="lilac" />
+      <Icon name="search" color="lilacInk" />
       {readOnly ? (
         <Text style={[typography.body, { flex: 1, paddingVertical: spacing.sm, color: colors.textMuted }]}>
           {placeholder}

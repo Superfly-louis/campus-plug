@@ -16,12 +16,12 @@ export default function TabLayout() {
   return (
     <NativeTabs
       tabBarRespectsIMEInsets
-      iconColor={{ default: colors.periwinkle, selected: colors.primary }}
+      iconColor={{ default: colors.periwinkle, selected: colors.primaryInk }}
       labelStyle={{
         default: { color: colors.periwinkle },
-        selected: { color: colors.primary },
+        selected: { color: colors.primaryInk },
       }}
-      tintColor={colors.primary}
+      tintColor={colors.primaryInk}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>

@@ -46,14 +46,14 @@ export default function SignInScreen() {
       <View style={{ alignItems: 'center', gap: spacing.sm }}>
         <BrandWordmark tone="paper" width={148} />
         <View style={{ alignSelf: 'stretch', gap: spacing.xxs }}>
-          <HighlightedTitle color={colors.ink} highlight="back">
+          <HighlightedTitle color={colors.ink} highlight="back" highlightColor={colors.violet}>
             Welcome back
           </HighlightedTitle>
           <Text style={[typography.body, { color: colors.inkMuted }]}>Sign in to buy and sell on campus.</Text>
         </View>
       </View>
       <View style={{ gap: spacing.md }}>
-        {formError ? <InlineError message={formError} /> : null}
+        {formError ? <InlineError message={formError} tone="paper" /> : null}
         <TextField
           autoComplete="email"
           error={emailError}

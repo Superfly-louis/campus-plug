@@ -61,7 +61,7 @@ export function OrderCard({ order, role, onPress }: OrderCardProps) {
             justifyContent: 'center',
           }}
         >
-          <Icon name="package" color="lilac" />
+          <Icon name="package" color="lilacInk" />
         </View>
       )}
       <View style={{ flex: 1, minWidth: 0, gap: spacing.xxs }}>

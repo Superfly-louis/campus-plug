@@ -46,10 +46,10 @@ export function ShopLogoField({ uri, onPress, disabled = false }: ShopLogoFieldP
         {uri ? (
           <Image source={{ uri }} contentFit="cover" style={{ width: '100%', height: '100%' }} />
         ) : (
-          <Icon name="plus" color="lilac" />
+          <Icon name="plus" color="lilacInk" />
         )}
       </View>
-      <Text style={[typography.caption, { color: colors.lilac }]}>{label}</Text>
+      <Text style={[typography.caption, { color: colors.lilacInk }]}>{label}</Text>
     </Pressable>
   );
 }

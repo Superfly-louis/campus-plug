@@ -248,7 +248,7 @@ function PayChoice({
         padding: spacing.sm,
         borderRadius: radius.lg,
         borderWidth: layout.borderWidth,
-        borderColor: selected ? colors.primary : colors.border,
+        borderColor: selected ? colors.primaryInk : colors.border,
         gap: spacing.xxs,
       }}
     >

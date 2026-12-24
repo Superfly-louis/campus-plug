@@ -85,7 +85,7 @@ export function ImagePickerGrid({
             opacity: pressed ? motion.pressedOpacity : 1,
           })}
         >
-          <Icon name="plus" color="lilac" />
+          <Icon name="plus" color="lilacInk" />
         </Pressable>
       ) : null}
     </View>

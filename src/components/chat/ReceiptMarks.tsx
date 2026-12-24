@@ -11,6 +11,8 @@ const labels: Record<ReceiptState, string> = {
 
 type ReceiptMarksProps = {
   state: ReceiptState;
+  /** On the violet chat bubble, where the ink colours are too dark. */
+  onViolet?: boolean;
 };
 
 export function receiptState(read: boolean, online: boolean): ReceiptState {
@@ -19,11 +21,13 @@ export function receiptState(read: boolean, online: boolean): ReceiptState {
   return 'sent';
 }
 
-export function ReceiptMarks({ state }: ReceiptMarksProps) {
+export function ReceiptMarks({ state, onViolet = false }: ReceiptMarksProps) {
+  const read = onViolet ? 'primary' : 'primaryInk';
+  const unread = onViolet ? 'onVioletMuted' : 'lilacInk';
   return (
     <Icon
       accessibilityLabel={labels[state]}
-      color={state === 'read' ? 'primary' : 'lilac'}
+      color={state === 'read' ? read : unread}
       name={state === 'sent' ? 'check' : 'check-check'}
       size={icon.sm}
       strokeWidth={2.6}

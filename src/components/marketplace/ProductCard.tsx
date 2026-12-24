@@ -78,7 +78,7 @@ function ProductCardBody({
                 justifyContent: 'center',
               }}
             >
-              <Icon name="package" color="lilac" />
+              <Icon name="package" color="lilacInk" />
             </View>
           )}
           {categoryLabel ? (

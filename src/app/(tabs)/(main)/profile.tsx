@@ -72,7 +72,7 @@ export default function ProfileScreen() {
           ) : null}
           {campus ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-              <Icon color="lilac" name="map-pin" size={icon.sm} />
+              <Icon color="lilacInk" name="map-pin" size={icon.sm} />
               <Text style={[typography.body, { color: colors.textMuted, flex: 1 }]}>{campus}</Text>
             </View>
           ) : null}
@@ -97,7 +97,7 @@ export default function ProfileScreen() {
       {roleLabel ? (
         <Card>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-            <Icon color="primary" name="crown" />
+            <Icon color="primaryInk" name="crown" />
             <Badge label={roleLabel} tone="violet" />
           </View>
         </Card>

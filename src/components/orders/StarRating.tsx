@@ -50,7 +50,7 @@ export function StarRating({ value, onChange, pulse = 0, animate = true }: StarR
         const selected = star <= value;
         const mark = (
           <PopStar animate={Boolean(onChange) && animate} pulse={pulse} selected={selected}>
-            <Icon color={selected ? 'warning' : 'textMuted'} filled={selected} name="star" size={icon.md} />
+            <Icon color={selected ? 'warningInk' : 'textMuted'} filled={selected} name="star" size={icon.md} />
           </PopStar>
         );
         if (!onChange) return <View key={star}>{mark}</View>;

@@ -23,7 +23,7 @@ export function SectionHeader({ title, icon, onSeeAll }: SectionHeaderProps) {
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexShrink: 1 }}>
-        {icon ? <Icon name={icon} color="lilac" /> : null}
+        {icon ? <Icon name={icon} color="lilacInk" /> : null}
         <Text style={typography.h2}>{title}</Text>
       </View>
       {onSeeAll ? (
@@ -37,7 +37,7 @@ export function SectionHeader({ title, icon, onSeeAll }: SectionHeaderProps) {
             opacity: pressed ? motion.pressedOpacity : 1,
           })}
         >
-          <Text style={[typography.bodyMedium, { color: colors.lilac }]}>See all →</Text>
+          <Text style={[typography.bodyMedium, { color: colors.lilacInk }]}>See all →</Text>
         </Pressable>
       ) : null}
     </View>

@@ -11,11 +11,11 @@ type RefreshControlArgs = {
 export function refreshControlFor({ colors, refreshing, onRefresh }: RefreshControlArgs) {
   return (
     <RefreshControl
-      colors={[colors.primary]}
+      colors={[colors.primaryInk]}
       onRefresh={onRefresh}
       progressBackgroundColor={colors.surface}
       refreshing={refreshing}
-      tintColor={colors.primary}
+      tintColor={colors.primaryInk}
     />
   );
 }

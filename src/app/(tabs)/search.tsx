@@ -213,7 +213,7 @@ export default function SearchScreen() {
                   opacity: pressed ? motion.pressedOpacity : 1,
                 })}
               >
-                <Icon color="lilac" name="sliders-horizontal" />
+                <Icon color="lilacInk" name="sliders-horizontal" />
                 {count > 0 ? (
                   <View style={{ position: 'absolute', top: -spacing.xxs, right: -spacing.xxs }}>
                     <Badge label={String(count)} tone="lime" />
@@ -223,7 +223,7 @@ export default function SearchScreen() {
             </View>
             {count > 0 ? (
               <Pressable accessibilityRole="button" onPress={clearFilters}>
-                <Text style={[typography.bodyMedium, { color: colors.lilac }]}>Clear filters</Text>
+                <Text style={[typography.bodyMedium, { color: colors.lilacInk }]}>Clear filters</Text>
               </Pressable>
             ) : null}
           </View>

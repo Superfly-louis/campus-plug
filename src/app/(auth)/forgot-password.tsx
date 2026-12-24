@@ -65,7 +65,7 @@ export default function ForgotPasswordScreen() {
         onPress={() => router.push('/sign-in')}
         style={{ minHeight: layout.minTouchTarget, justifyContent: 'center' }}
       >
-        <Text style={[typography.bodyMedium, { color: colors.lilac }]}>Back to sign in</Text>
+        <Text style={[typography.bodyMedium, { color: colors.lilacInk }]}>Back to sign in</Text>
       </Pressable>
     </Screen>
   );
