@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { MainTabsProvider } from '@/components/ui/tabSwipe';
 import { icon, layout, motion, radius, spacing } from '@/constants/theme';
 import { useConversations } from '@/hooks/queries/useConversations';
 import { useIncomingPendingCount } from '@/hooks/queries/useOrders';
@@ -157,13 +158,20 @@ export default function AndroidTabLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ flex: 1 }}>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            animation: 'none',
-            contentStyle: { backgroundColor: colors.background },
-          }}
-        />
+        <MainTabsProvider>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              animation: 'none',
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          >
+            {/* Without this, every tab tap mounts another copy of the page and keeps the old one. */}
+            {tabs.map((tab) => (
+              <Stack.Screen dangerouslySingular key={tab.name} name={tab.name} />
+            ))}
+          </Stack>
+        </MainTabsProvider>
       </View>
       <AndroidTabBar />
     </View>

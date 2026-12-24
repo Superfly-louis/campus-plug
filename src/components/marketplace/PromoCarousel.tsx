@@ -1,3 +1,4 @@
+import { useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { type ScrollViewInstance, View } from 'react-native';
 
@@ -14,6 +15,7 @@ type PromoCarouselProps = {
 
 export function PromoCarousel({ onExploreCategory, onStartSelling }: PromoCarouselProps) {
   const { colors } = useTheme();
+  const focused = useIsFocused();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [width, setWidth] = useState(0);
   const [index, setIndex] = useState(0);
@@ -29,12 +31,12 @@ export function PromoCarousel({ onExploreCategory, onStartSelling }: PromoCarous
   }, [index, width]);
 
   useEffect(() => {
-    if (width <= 0 || promos.length < 2) return;
+    if (!focused || width <= 0 || promos.length < 2) return;
     const timer = setInterval(() => {
       setIndex((current) => (current + 1) % promos.length);
     }, motion.secondMs * marketplace.promoAdvanceSec);
     return () => clearInterval(timer);
-  }, [width, index]);
+  }, [focused, width, index]);
 
   function run(action: PromoAction) {
     if (action.type === 'explore-category') onExploreCategory(action.slug);

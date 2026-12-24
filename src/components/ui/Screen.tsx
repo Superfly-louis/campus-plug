@@ -1,5 +1,4 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, type ReactNode } from 'react';
@@ -9,7 +8,7 @@ import { SafeAreaView, type Edges } from 'react-native-safe-area-context';
 
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { useTabBarInset } from '@/components/ui/TabBar';
-import { TabSwipeContext, useMainTabSwipe } from '@/components/ui/tabSwipe';
+import { TabSwipeContext, useInMainTabs, useMainTabSwipe } from '@/components/ui/tabSwipe';
 import { gradientAxis, layout, spacing } from '@/constants/theme';
 import { useTheme } from '@/lib/themeMode';
 
@@ -33,8 +32,7 @@ export function Screen({
   paper = false,
 }: ScreenProps) {
   const { colors, gradients } = useTheme();
-  const segments: readonly string[] = useSegments();
-  const inTabs = segments.includes('(main)');
+  const inTabs = useInMainTabs();
   const safeEdges: Edges = edges ?? (inTabs ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']);
   const tabInset = useTabBarInset();
   const swipe = useMainTabSwipe();
