@@ -1,0 +1,4 @@
+node_modules/
+out/
+# Built from the app and website by npm run assets and npm run sound
+public/
