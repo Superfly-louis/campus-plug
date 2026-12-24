@@ -143,12 +143,29 @@ button {
 /* Phone shell used in the hero and the walkthrough */
 .device {
   position: relative;
+  aspect-ratio: 500 / 1024;
+  container-type: size;
+  filter: drop-shadow(0 28px 48px rgb(68 32 201 / 0.32));
+}
+
+.device-well {
+  position: absolute;
+  inset: 2.54% 5.4% 2.54% 5.4%;
+  display: grid;
   overflow: hidden;
-  aspect-ratio: 9 / 19.5;
-  border: 7px solid var(--ink);
-  border-radius: 34px;
-  background: var(--white);
-  box-shadow: 0 30px 60px -20px rgb(68 32 201 / 0.4);
+  border-radius: 12.4cqw;
+  background: #000;
+}
+
+.device-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  object-fit: fill;
 }
 
 /* Headlines open up like something being switched on */
@@ -246,11 +263,6 @@ button {
 @media (max-width: 899px) {
   .legal {
     padding-block: 112px var(--sec);
-  }
-
-  .device {
-    border-width: 6px;
-    border-radius: 28px;
   }
 
   .cord .wire {

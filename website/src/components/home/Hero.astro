@@ -1,6 +1,7 @@
 ---
 import { site } from '../../config';
 import Button from '../Button.astro';
+import Device from '../Device.astro';
 import Photo from '../Photo.astro';
 
 const live = site.stores.android || site.stores.ios;
@@ -33,9 +34,9 @@ const live = site.stores.android || site.stores.ios;
         <div class="collar" aria-hidden="true"></div>
         <i data-cord class="start" aria-hidden="true"></i>
       </div>
-      <div class="device">
+      <Device>
         <Photo name="app-home" eager sizes="200px" widths={[220, 440]} />
-      </div>
+      </Device>
     </div>
   </div>
 </section>
@@ -154,7 +155,7 @@ const live = site.stores.android || site.stores.ios;
     left: 50%;
   }
 
-  .device {
+  .stage :global(.device) {
     position: absolute;
     bottom: 18px;
     left: auto;
@@ -246,7 +247,7 @@ const live = site.stores.android || site.stores.ios;
       height: 88px;
     }
 
-    .device {
+    .stage :global(.device) {
       right: auto;
       left: -22%;
       width: 40%;
@@ -290,7 +291,7 @@ const live = site.stores.android || site.stores.ios;
       height: 110px;
     }
 
-    .device {
+    .stage :global(.device) {
       right: auto;
       left: -27%;
       bottom: 26px;

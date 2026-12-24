@@ -1,4 +1,5 @@
 ---
+import Device from '../Device.astro';
 import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
 
@@ -37,7 +38,7 @@ const statuses = ['Pending', 'Preparing', 'Ready', 'Completed'];
 
       <div class="show" aria-hidden="true">
         <div class="pad"></div>
-        <div class="device">
+        <Device>
           <div class="screen home"><Photo name="app-home" sizes="300px" widths={[330, 472]} alt="" /></div>
 
           <div class="screen chat">
@@ -61,7 +62,7 @@ const statuses = ['Pending', 'Preparing', 'Ready', 'Completed'];
               ))}
             </ul>
           </div>
-        </div>
+        </Device>
       </div>
     </div>
   </div>
@@ -194,11 +195,10 @@ const statuses = ['Pending', 'Preparing', 'Ready', 'Completed'];
       border-radius 1s var(--out);
   }
 
-  .device {
+  .show :global(.device) {
     height: 100%;
     max-width: min(100%, 280px);
     margin-inline: auto;
-    container-type: size;
   }
 
   .screen,
@@ -418,7 +418,7 @@ const statuses = ['Pending', 'Preparing', 'Ready', 'Completed'];
       margin-top: 0;
     }
 
-    .device {
+    .show :global(.device) {
       max-width: none;
     }
 

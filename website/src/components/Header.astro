@@ -54,8 +54,10 @@ const links = [
     margin-inline: auto;
     padding: 8px 8px 8px 14px;
     border-radius: var(--pill);
-    background: rgb(255 255 255 / 0.92);
-    box-shadow: 0 0 0 1px rgb(227 220 247 / 0.8);
+    background: rgb(255 255 255 / 0.94);
+    box-shadow: 0 0 0 1px rgb(227 220 247 / 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     transition:
       max-width 0.8s var(--out),
       background-color 0.4s ease,
@@ -64,7 +66,7 @@ const links = [
 
   .scrolled .bar {
     max-width: 860px;
-    background: rgb(255 255 255 / 0.96);
+    background: rgb(255 255 255 / 0.98);
     box-shadow:
       0 0 0 1px var(--line),
       0 16px 40px -16px rgb(68 32 201 / 0.35);
@@ -276,8 +278,6 @@ const links = [
 
     .bar {
       padding-left: 22px;
-      background: rgb(255 255 255 / 0);
-      box-shadow: none;
     }
 
     .wordmark {

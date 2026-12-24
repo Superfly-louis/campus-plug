@@ -1,0 +1,18 @@
+---
+import frame from '../assets/iphone-frame.png';
+---
+
+<div class="device">
+  <div class="device-well">
+    <slot />
+  </div>
+  <img
+    class="device-frame"
+    src={frame.src}
+    alt=""
+    width={frame.width}
+    height={frame.height}
+    decoding="async"
+    aria-hidden="true"
+  />
+</div>
