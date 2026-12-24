@@ -47,6 +47,7 @@ export type Palette = {
   inkDanger: string;
   onVioletMuted: string;
   dot: string;
+  star: string;
 };
 
 const darkPalette: Palette = {
@@ -81,6 +82,7 @@ const darkPalette: Palette = {
   inkDanger: '#BE2C2C',
   onVioletMuted: '#E6DEFB',
   dot: '#D5D0DE',
+  star: '#FCCE51',
 };
 
 const lightPalette: Palette = {
@@ -94,6 +96,7 @@ const lightPalette: Palette = {
   border: '#E4DEEF',
   primaryInk: '#3A6A10',
   warningInk: '#855600',
+  star: '#FFB800',
   dangerInk: '#BE2C2C',
   lilacInk: '#743BBA',
   textPrimary: '#1B1233',

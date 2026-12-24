@@ -26,7 +26,7 @@ export function OptionalMeta({
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' }}>
       {rating != null ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xxs }}>
-          <Icon name="star" size={icon.sm} color="warningInk" />
+          <Icon filled name="star" size={icon.sm} color="star" />
           <Text style={typography.caption}>{rating.toFixed(detailFractionDigits)}</Text>
         </View>
       ) : null}
