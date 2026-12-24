@@ -21,7 +21,7 @@ import { ThemeModeProvider, useThemeMode } from '@/lib/themeMode';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
-SplashScreen.setOptions({ duration: 400, fade: true });
+SplashScreen.setOptions({ duration: 220, fade: true });
 void SystemUI.setBackgroundColorAsync(colors.background);
 
 const queryClient = new QueryClient({
