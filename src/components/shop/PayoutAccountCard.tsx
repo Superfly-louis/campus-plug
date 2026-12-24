@@ -6,14 +6,14 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { InlineError } from '@/components/ui/InlineError';
 import { TextField } from '@/components/ui/TextField';
-import { colors, layout, radius, spacing, typography } from '@/constants/theme';
+import { layout, radius, spacing } from '@/constants/theme';
 import { useConnectPayoutAccount, usePayoutBanks, usePayoutStatus, useResolvePayoutAccount } from '@/hooks/queries/usePayout';
 import type { PayoutBank } from '@/lib/api/payout';
 import { toFriendlyError } from '@/lib/errors';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 export function PayoutAccountCard() {
-  useThemeMode();
+  const { typography } = useTheme();
   const status = usePayoutStatus();
   const [editing, setEditing] = useState(false);
   const connected = status.data?.connected === true;
@@ -49,7 +49,7 @@ export function PayoutAccountCard() {
 }
 
 function PayoutAccountForm({ onCancel, onSaved }: { onCancel: (() => void) | null; onSaved: () => void }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const banks = usePayoutBanks(true);
   const resolve = useResolvePayoutAccount();
   const connect = useConnectPayoutAccount();
@@ -178,7 +178,7 @@ function BankPicker({
   onClose: () => void;
   onSelect: (bank: PayoutBank) => void;
 }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState('');
   const query = search.trim().toLowerCase();

@@ -6,10 +6,10 @@ import { Badge } from '@/components/ui/Badge';
 import { Icon } from '@/components/ui/Icon';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { cardPaymentLabel, orderStatus } from '@/constants/orderStatus';
-import { colors, icon, layout, motion, radius, spacing, typography } from '@/constants/theme';
+import { icon, layout, motion, radius, spacing } from '@/constants/theme';
 import { formatOrderDate } from '@/lib/format';
 import type { OrderListItem, OrderRole } from '@/lib/api/orders';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 const thumb = spacing.huge + spacing.md;
 
@@ -20,7 +20,7 @@ type OrderCardProps = {
 };
 
 export function OrderCard({ order, role, onPress }: OrderCardProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const rawName = role === 'vendor' ? order.buyerName : order.shopName;
   const name = rawName.trim().length > 0 ? rawName : 'Deleted user';
   const title = order.extraCount > 0 ? `${order.firstTitle} + ${order.extraCount} more` : order.firstTitle;

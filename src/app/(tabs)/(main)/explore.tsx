@@ -18,7 +18,7 @@ import { ShellHeader } from '@/components/ui/ShellHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { categoryVisual } from '@/constants/categories';
 import { FEATURED_VENDOR_ID } from '@/constants/config';
-import { colors, icon, layout, marketplace, radius, spacing, typography } from '@/constants/theme';
+import { icon, layout, marketplace, radius, spacing } from '@/constants/theme';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useProductSearch, useVendorIdsInCategory } from '@/hooks/queries/useProducts';
 import { useHomeVendors, useVendor } from '@/hooks/queries/useVendors';
@@ -26,7 +26,7 @@ import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { getImageUrl } from '@/lib/images';
 import { sellEntry } from '@/lib/sell';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 const previewSkeletons = ['one', 'two', 'three'] as const;
 
@@ -47,7 +47,7 @@ function openSearch(slug: string) {
 }
 
 export default function ExploreScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const { vendor } = useAuth();
   const params = useLocalSearchParams<{ category?: string | string[] }>();
   const slug = param(params.category);

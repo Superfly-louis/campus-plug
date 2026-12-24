@@ -14,14 +14,14 @@ import { Screen } from '@/components/ui/Screen';
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { useTabBarInset } from '@/components/ui/TabBar';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { colors, limits, spacing, typography } from '@/constants/theme';
+import { limits, spacing } from '@/constants/theme';
 import { useAdminProducts, useAdminVendors, useAuditLog, useModerateProduct, useRemoveVendor, useReviewVendor } from '@/hooks/queries/useAdmin';
 import type { AdminProduct, AdminProductStatus, AdminVendor } from '@/lib/api/admin';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { formatDateTime } from '@/lib/format';
 import { getImageUrl } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 type Area = 'shops' | 'products' | 'audit';
 type Queue = 'pending' | 'approved';
@@ -41,7 +41,7 @@ const productEmpty: Record<AdminProductStatus, { title: string; body: string }> 
 };
 
 export default function DashboardScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const tabInset = useTabBarInset();
   const { profile } = useAuth();
   const [area, setArea] = useState<Area>('shops');
@@ -209,6 +209,7 @@ export default function DashboardScreen() {
           }}
           onEndReachedThreshold={0.4}
           refreshControl={refreshControlFor({
+            colors,
             onRefresh: () => {
               void audit.refetch();
             },
@@ -256,6 +257,7 @@ export default function DashboardScreen() {
           }}
           onEndReachedThreshold={0.4}
           refreshControl={refreshControlFor({
+            colors,
             onRefresh: () => {
               void products.refetch();
             },
@@ -325,6 +327,7 @@ export default function DashboardScreen() {
         }}
         onEndReachedThreshold={0.4}
         refreshControl={refreshControlFor({
+          colors,
           onRefresh: () => {
             void shops.refetch();
           },

@@ -1,8 +1,8 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/ui/Icon';
-import { colors, icon, layout, limits, motion, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { icon, layout, limits, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type QuantityStepperProps = {
   value: number;
@@ -11,7 +11,7 @@ type QuantityStepperProps = {
 };
 
 export function QuantityStepper({ value, onChange, label }: QuantityStepperProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const atMin = value <= 1;
   const atMax = value >= limits.orderQuantityMax;
 

@@ -1,14 +1,13 @@
 import { Stack } from 'expo-router';
 
-import { colors } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 export const unstable_settings = {
   initialRouteName: '(main)',
 };
 
 export default function TabStack() {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}

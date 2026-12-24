@@ -15,7 +15,7 @@ import { PriceText } from '@/components/marketplace/PriceText';
 import { Button } from '@/components/ui/Button';
 import { InlineError } from '@/components/ui/InlineError';
 import { TextField } from '@/components/ui/TextField';
-import { colors, layout, radius, spacing, typography } from '@/constants/theme';
+import { layout, radius, spacing } from '@/constants/theme';
 import { usePlaceOrder } from '@/hooks/queries/useOrders';
 import { usePaymentTerms } from '@/hooks/queries/usePayments';
 import { useVendorProducts } from '@/hooks/queries/useProducts';
@@ -23,7 +23,7 @@ import { useVendor } from '@/hooks/queries/useVendors';
 import type { CheckoutPaymentMethod, OrderSummary } from '@/lib/api/orders';
 import { toFriendlyError } from '@/lib/errors';
 import { formatPrice } from '@/lib/format';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 export type SheetLine = {
   productId: string;
@@ -41,7 +41,7 @@ type OrderSheetProps = {
 };
 
 export function OrderSheet({ visible, vendorId, items: initialItems, onClose, onPlaced }: OrderSheetProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const place = usePlaceOrder();
   const shop = useVendor(vendorId);
@@ -235,7 +235,7 @@ function PayChoice({
   disabled?: boolean;
   onPress: () => void;
 }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   return (
     <Pressable
       accessibilityRole="radio"

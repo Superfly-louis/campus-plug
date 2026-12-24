@@ -2,8 +2,8 @@ import { Text, View } from 'react-native';
 
 import { Icon } from '@/components/ui/Icon';
 import { orderStatus, timelineLabels, type DbOrderStatus } from '@/constants/orderStatus';
-import { colors, icon, layout, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { icon, layout, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 const stepSize = spacing.xxl;
 const line = layout.ringWidth;
@@ -19,7 +19,7 @@ function stepState(status: DbOrderStatus, index: number): StepState {
 }
 
 export function OrderTimeline({ status }: { status: DbOrderStatus }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const meta = orderStatus[status];
   if (meta.terminal) {
     const declined = status === 'rejected';

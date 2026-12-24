@@ -87,13 +87,6 @@ const lightPalette: Palette = {
   primarySoft: withAlpha(primaryHex, 0.45),
 };
 
-export const colors: Palette = { ...darkPalette };
-
-const palettes: Record<ThemeMode, Palette> = {
-  dark: darkPalette,
-  light: lightPalette,
-};
-
 export const promoCard = {
   navy: '#071B36',
   blue: '#102A50',
@@ -229,13 +222,8 @@ const flatCard: ViewStyle =
 
 export const shadows = {
   card: flatCard,
-  glowLime: glow(colors.primary),
-  glowViolet: glow(colors.violet),
-};
-
-export const gradients: { banner: [string, string]; screen: [string, string] } = {
-  banner: [colors.indigoDeep, colors.backgroundDeep],
-  screen: [colors.background, colors.backgroundDeep],
+  glowLime: glow(primaryHex),
+  glowViolet: glow(violetHex),
 };
 
 export const photoScrim = [withAlpha(black, 0.45), withAlpha(black, 0.08), withAlpha(black, 0.82)] as const;
@@ -261,47 +249,43 @@ function text(
   return { fontFamily: family, fontSize: size, lineHeight, color, ...extra };
 }
 
-export const typography = {
-  hero: text(fontFamily.jakartaExtraBold, 34, 40, colors.textPrimary),
-  wordmark: text(fontFamily.jakartaExtraBold, 24, 30, colors.textPrimary),
-  display: text(fontFamily.jakartaBold, 28, 34, colors.textPrimary),
-  h1: text(fontFamily.jakartaBold, 24, 30, colors.textPrimary),
-  h2: text(fontFamily.jakartaSemiBold, 18, 24, colors.textPrimary),
-  price: text(fontFamily.jakartaBold, 17, 22, colors.primary),
-  body: text(fontFamily.dmRegular, 15, 22, colors.textPrimary),
-  bodyMedium: text(fontFamily.dmMedium, 15, 22, colors.textPrimary),
-  button: text(fontFamily.dmSemiBold, 14, 20, colors.textPrimary),
-  bodySmall: text(fontFamily.dmRegular, 13, 18, colors.textMuted),
-  caption: text(fontFamily.dmRegular, 12, 16, colors.textMuted),
-  eyebrow: text(fontFamily.dmSemiBold, 12, 16, colors.lilac, {
-    letterSpacing: eyebrowLetterSpacing,
-    textTransform: 'uppercase',
-  }),
-};
-
-export function applyTheme(mode: ThemeMode) {
-  const next = palettes[mode];
-  (Object.keys(next) as (keyof Palette)[]).forEach((key) => {
-    colors[key] = next[key];
-  });
-  gradients.banner = [colors.indigoDeep, colors.backgroundDeep];
-  gradients.screen = [colors.background, colors.backgroundDeep];
-  typography.hero = text(fontFamily.jakartaExtraBold, 34, 40, colors.textPrimary);
-  typography.wordmark = text(fontFamily.jakartaExtraBold, 24, 30, colors.textPrimary);
-  typography.display = text(fontFamily.jakartaBold, 28, 34, colors.textPrimary);
-  typography.h1 = text(fontFamily.jakartaBold, 24, 30, colors.textPrimary);
-  typography.h2 = text(fontFamily.jakartaSemiBold, 18, 24, colors.textPrimary);
-  typography.price = text(fontFamily.jakartaBold, 17, 22, colors.primary);
-  typography.body = text(fontFamily.dmRegular, 15, 22, colors.textPrimary);
-  typography.bodyMedium = text(fontFamily.dmMedium, 15, 22, colors.textPrimary);
-  typography.button = text(fontFamily.dmSemiBold, 14, 20, colors.textPrimary);
-  typography.bodySmall = text(fontFamily.dmRegular, 13, 18, colors.textMuted);
-  typography.caption = text(fontFamily.dmRegular, 12, 16, colors.textMuted);
-  typography.eyebrow = text(fontFamily.dmSemiBold, 12, 16, colors.lilac, {
-    letterSpacing: eyebrowLetterSpacing,
-    textTransform: 'uppercase',
-  });
+function buildTheme(colors: Palette) {
+  const banner: [string, string] = [colors.indigoDeep, colors.backgroundDeep];
+  const screen: [string, string] = [colors.background, colors.backgroundDeep];
+  return {
+    colors,
+    gradients: { banner, screen },
+    typography: {
+      hero: text(fontFamily.jakartaExtraBold, 34, 40, colors.textPrimary),
+      wordmark: text(fontFamily.jakartaExtraBold, 24, 30, colors.textPrimary),
+      display: text(fontFamily.jakartaBold, 28, 34, colors.textPrimary),
+      h1: text(fontFamily.jakartaBold, 24, 30, colors.textPrimary),
+      h2: text(fontFamily.jakartaSemiBold, 18, 24, colors.textPrimary),
+      price: text(fontFamily.jakartaBold, 17, 22, colors.primary),
+      body: text(fontFamily.dmRegular, 15, 22, colors.textPrimary),
+      bodyMedium: text(fontFamily.dmMedium, 15, 22, colors.textPrimary),
+      button: text(fontFamily.dmSemiBold, 14, 20, colors.textPrimary),
+      bodySmall: text(fontFamily.dmRegular, 13, 18, colors.textMuted),
+      caption: text(fontFamily.dmRegular, 12, 16, colors.textMuted),
+      eyebrow: text(fontFamily.dmSemiBold, 12, 16, colors.lilac, {
+        letterSpacing: eyebrowLetterSpacing,
+        textTransform: 'uppercase',
+      }),
+    },
+  };
 }
+
+export type Theme = ReturnType<typeof buildTheme>;
+
+/**
+ * Read these through useTheme(). They must never be edited in place: React
+ * Compiler caches anything that does not come from props, state, or a hook,
+ * so a mutated colour would stay stale until the screen is reopened.
+ */
+export const themes: Record<ThemeMode, Theme> = {
+  dark: buildTheme(darkPalette),
+  light: buildTheme(lightPalette),
+};
 
 export const query = {
   staleTimeMs: 30_000,

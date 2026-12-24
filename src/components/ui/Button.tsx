@@ -1,8 +1,8 @@
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/ui/Icon';
-import { colors, control, icon, layout, motion, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { control, icon, layout, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'dangerOutline';
 type ButtonSize = 'md' | 'lg';
@@ -33,7 +33,7 @@ export function Button({
   trailingArrow = false,
   fullWidth = true,
 }: ButtonProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const tone = {
     primary: {
       fill: colors.primary,

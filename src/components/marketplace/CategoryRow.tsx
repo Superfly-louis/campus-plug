@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { CategoryTile } from '@/components/marketplace/CategoryTile';
 import { HorizontalScroll } from '@/components/ui/HorizontalScroll';
 import { categoryVisual } from '@/constants/categories';
-import { colors, layout, radius, spacing } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 export type CategoryChoice = {
   id: string;
@@ -20,7 +20,7 @@ type CategoryRowProps = {
 };
 
 export function CategoryRow({ categories, selectedId = null, onSelect, contained = false }: CategoryRowProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   function choose(category: CategoryChoice) {
     onSelect(selectedId === category.id ? null : category);
   }

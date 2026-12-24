@@ -7,15 +7,15 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { InlineError } from '@/components/ui/InlineError';
 import { TextField } from '@/components/ui/TextField';
-import { limits, spacing, typography } from '@/constants/theme';
+import { limits, spacing } from '@/constants/theme';
 import { useOrderReview, useSubmitOrderReview } from '@/hooks/queries/useReviews';
 import { toFriendlyError } from '@/lib/errors';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 const thanksMs = 2600;
 
 export function OrderReviewCard({ orderId }: { orderId: string }) {
-  useThemeMode();
+  const { typography } = useTheme();
   const existing = useOrderReview(orderId, true);
   const submit = useSubmitOrderReview(orderId);
   const [rating, setRating] = useState(0);

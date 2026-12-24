@@ -2,8 +2,8 @@ import { Text, View } from 'react-native';
 
 import { VendorCard } from '@/components/marketplace/VendorCard';
 import { FEATURED_VENDOR_ID } from '@/constants/config';
-import { spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type FeaturedCardProps = {
   id: string;
@@ -20,7 +20,7 @@ type FeaturedCardProps = {
 };
 
 export function FeaturedCard({ id, ...vendor }: FeaturedCardProps) {
-  useThemeMode();
+  const { typography } = useTheme();
   if (!FEATURED_VENDOR_ID || id !== FEATURED_VENDOR_ID) return null;
 
   return (

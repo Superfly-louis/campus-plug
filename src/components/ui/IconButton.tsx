@@ -2,8 +2,8 @@ import { Pressable, View } from 'react-native';
 
 import { Icon, type IconColor, type IconName } from '@/components/ui/Icon';
 import { GlassSurface, liquidGlassAvailable } from '@/components/ui/GlassSurface';
-import { colors, layout, motion, radius, spacing } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type IconButtonProps = {
   name: IconName;
@@ -22,7 +22,7 @@ export function IconButton({
   color = 'textPrimary',
   disabled = false,
 }: IconButtonProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   const glass = liquidGlassAvailable() && !disabled;
 
   if (glass) {
@@ -83,7 +83,7 @@ export function IconButton({
 }
 
 function Dot() {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <View
       accessibilityElementsHidden

@@ -3,9 +3,9 @@ import { AccessibilityInfo, ScrollView, Text, View, type ScrollViewInstance } fr
 
 import { OptionalMeta } from '@/components/marketplace/OptionalMeta';
 import { StarRating } from '@/components/orders/StarRating';
-import { colors, motion, radius, spacing, typography } from '@/constants/theme';
+import { motion, radius, spacing } from '@/constants/theme';
 import { useShopReviewSummaries, useShopReviews } from '@/hooks/queries/useReviews';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 const reviewIntervalMs = 5000;
 
@@ -16,7 +16,7 @@ function reviewDate(value: string): string {
 }
 
 export function ShopReviews({ vendorId }: { vendorId: string }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const reviews = useShopReviews(vendorId);
   const summaries = useShopReviewSummaries();
   const rows = reviews.data ?? [];

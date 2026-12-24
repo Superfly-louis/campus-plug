@@ -18,7 +18,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { SUPPORT_URL, VERIFICATION_FEE_GHS } from '@/constants/config';
-import { colors, marketplace, radius, spacing, typography } from '@/constants/theme';
+import { marketplace, radius, spacing } from '@/constants/theme';
 import { useIncomingPendingCount } from '@/hooks/queries/useOrders';
 import { usePaymentTerms } from '@/hooks/queries/usePayments';
 import { useVendorCharges } from '@/hooks/queries/useCharges';
@@ -31,7 +31,7 @@ import { toFriendlyError } from '@/lib/errors';
 import { owedPesewas, type VendorCharge } from '@/lib/api/charges';
 import { formatOrderDate, formatPesewas, formatPrice } from '@/lib/format';
 import { getImageUrl } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { shopIsVerified } from '@/lib/verification';
 
 const productStatus: Record<Product['status'], { label: string; tone: BadgeTone }> = {
@@ -41,7 +41,7 @@ const productStatus: Record<Product['status'], { label: string; tone: BadgeTone 
 };
 
 export default function MyShopScreen() {
-  useThemeMode();
+  const { typography } = useTheme();
   const { vendor, profileError, refreshProfile } = useAuth();
   const [refreshing, setRefreshing] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -100,7 +100,7 @@ export default function MyShopScreen() {
 }
 
 function SupportNote() {
-  useThemeMode();
+  const { typography } = useTheme();
   return (
     <View style={{ gap: spacing.md }}>
       <Text style={typography.body}>Contact support if you have a question about this decision.</Text>
@@ -125,7 +125,7 @@ function renewalFrom(verifiedUntil: string): string {
 const subscriptionsOpen = false;
 
 function VerificationCard({ vendor, onRefresh }: { vendor: Vendor; onRefresh: () => void }) {
-  useThemeMode();
+  const { typography } = useTheme();
   const verified = shopIsVerified(vendor);
   const inGrace = vendor.subscription_status === 'past_due' && verified;
   const [busy, setBusy] = useState(false);
@@ -216,7 +216,7 @@ function CashCharges({
   loading: boolean;
   percent: number | null;
 }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const waiting = charges.filter((charge) => charge.status !== 'collected');
   const owed = owedPesewas(waiting);
   const percentLabel = percent == null ? null : Number.isInteger(percent) ? String(percent) : percent.toFixed(2);
@@ -263,7 +263,7 @@ function OnlinePayments({
   vendor: Vendor;
   percent: number | null;
 }) {
-  useThemeMode();
+  const { typography } = useTheme();
   const active = vendor.status === 'approved' && !vendor.is_paused;
   const percentLabel =
     percent == null ? null : Number.isInteger(percent) ? String(percent) : percent.toFixed(2);
@@ -292,7 +292,7 @@ function ShopDashboard({
   refreshing: boolean;
   onRefresh: () => void;
 }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const products = useVendorProducts(vendor.id, 'owner');
   const incoming = useIncomingPendingCount();
   const terms = usePaymentTerms();

@@ -1,10 +1,10 @@
 import { Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 export function SystemMessage({ body }: { body: string }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   return (
     <View style={{ alignItems: 'center' }}>
       <View
@@ -23,7 +23,7 @@ export function SystemMessage({ body }: { body: string }) {
 }
 
 export function DateSeparator({ label }: { label: string }) {
-  useThemeMode();
+  const { typography } = useTheme();
   return (
     <Text accessibilityRole="header" style={[typography.caption, { textAlign: 'center' }]}>
       {label}

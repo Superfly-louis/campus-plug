@@ -7,8 +7,8 @@ import { Pressable, ScrollView, Text, View, type NativeScrollEvent, type NativeS
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
-import { colors, gradientAxis, layout, motion, photoScrim, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { gradientAxis, layout, motion, photoScrim, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 const logo = require('@/assets/onboarding/logo.png');
 const logoWidth = 168;
@@ -36,7 +36,7 @@ const slides = [
 ] as const;
 
 export default function WelcomeScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const [frame, setFrame] = useState({ width: 0, height: 0 });
   const [index, setIndex] = useState(0);

@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NavigationBar } from 'expo-navigation-bar';
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Appearance, Platform } from 'react-native';
 import * as SystemUI from 'expo-system-ui';
 
-import { applyTheme, colors, type ThemeMode } from '@/constants/theme';
+import { themes, type Theme, type ThemeMode } from '@/constants/theme';
 
 const storageKey = 'campusplug.theme';
 
@@ -22,14 +22,6 @@ function isThemeMode(value: string | null): value is ThemeMode {
   return value === 'dark' || value === 'light';
 }
 
-function paint(mode: ThemeMode) {
-  applyTheme(mode);
-  if (Platform.OS !== 'web') {
-    Appearance.setColorScheme(mode);
-    void SystemUI.setBackgroundColorAsync(colors.background);
-  }
-}
-
 export function ThemeModeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>('dark');
 
@@ -38,7 +30,6 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
     void AsyncStorage.getItem(storageKey)
       .then((value) => {
         if (!active || !isThemeMode(value) || value === 'dark') return;
-        paint(value);
         setModeState(value);
       })
       .catch(() => undefined);
@@ -47,8 +38,14 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Native bars, keyboards, and the window switch in the same commit as the screens.
+  useLayoutEffect(() => {
+    if (Platform.OS === 'web') return;
+    Appearance.setColorScheme(mode);
+    void SystemUI.setBackgroundColorAsync(themes[mode].colors.background);
+  }, [mode]);
+
   const setMode = useCallback((next: ThemeMode) => {
-    paint(next);
     setModeState(next);
     void AsyncStorage.setItem(storageKey, next);
   }, []);
@@ -63,4 +60,9 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
 
 export function useThemeMode(): ThemeModeContextValue {
   return useContext(ThemeModeContext);
+}
+
+/** Colours, type styles, and gradients for the current mode. */
+export function useTheme(): Theme {
+  return themes[useContext(ThemeModeContext).mode];
 }

@@ -12,16 +12,17 @@ import { IconButton } from '@/components/ui/IconButton';
 import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, icon, spacing, typography } from '@/constants/theme';
+import { icon, spacing } from '@/constants/theme';
 import { deleteAccount } from '@/lib/api/notifications';
 import { updateEmail, updateProfile } from '@/lib/api/profile';
 import { useAuth } from '@/lib/auth';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme, useThemeMode } from '@/lib/themeMode';
 import { toFriendlyError } from '@/lib/errors';
 import { compressImage, getImageUrl, pickImages, uploadImage } from '@/lib/images';
 
 export default function SettingsScreen() {
   const { profile, session, refreshProfile, signOut } = useAuth();
+  const { colors, typography } = useTheme();
   const { mode, setMode } = useThemeMode();
   const [name, setName] = useState(profile?.full_name ?? '');
   const [email, setEmail] = useState(session?.user.email ?? '');

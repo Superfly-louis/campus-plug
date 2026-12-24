@@ -10,8 +10,8 @@ import { SafeAreaView, type Edges } from 'react-native-safe-area-context';
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { useTabBarInset } from '@/components/ui/TabBar';
 import { TabSwipeContext, useMainTabSwipe } from '@/components/ui/tabSwipe';
-import { colors, gradients, gradientAxis, layout, spacing } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { gradientAxis, layout, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type ScreenProps = {
   children: ReactNode;
@@ -32,7 +32,7 @@ export function Screen({
   onRefresh,
   paper = false,
 }: ScreenProps) {
-  useThemeMode();
+  const { colors, gradients } = useTheme();
   const segments: readonly string[] = useSegments();
   const inTabs = segments.includes('(main)');
   const safeEdges: Edges = edges ?? (inTabs ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']);
@@ -45,7 +45,7 @@ export function Screen({
     return () => {
       void SystemUI.setBackgroundColorAsync(colors.background);
     };
-  }, [paper]);
+  }, [colors, paper]);
 
   const body = (
     <View
@@ -78,7 +78,7 @@ export function Screen({
               }}
               keyboardShouldPersistTaps="handled"
               refreshControl={
-                onRefresh ? refreshControlFor({ onRefresh, refreshing }) : undefined
+                onRefresh ? refreshControlFor({ colors, onRefresh, refreshing }) : undefined
               }
             >
               {body}

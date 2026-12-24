@@ -1,14 +1,14 @@
 import { ActivityIndicator, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type LoadingScreenProps = {
   label?: string;
 };
 
 export function LoadingScreen({ label = 'Loading' }: LoadingScreenProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   return (
     <View
       accessibilityRole="progressbar"

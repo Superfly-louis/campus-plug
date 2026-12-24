@@ -15,14 +15,14 @@ import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { categoryVisual } from '@/constants/categories';
-import { colors, layout, limits, marketplace, radius, spacing, typography } from '@/constants/theme';
+import { layout, limits, marketplace, radius, spacing } from '@/constants/theme';
 import { queryKeys } from '@/hooks/queries/keys';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { addProductImage, createProduct, deleteProduct } from '@/lib/api/products';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { compressImage, pickImages, uploadImage } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { categoryIdSchema, fieldError, productPriceSchema, productTitleSchema } from '@/lib/validation';
 
 type Row = {
@@ -56,7 +56,6 @@ function readyRow(row: Row): boolean {
 }
 
 export default function BulkListScreen() {
-  useThemeMode();
   const { vendor, session } = useAuth();
   if (!vendor || !session?.user.id) return <Redirect href="/vendor/apply" />;
   if (vendor.status !== 'approved') return <Redirect href="/my-shop" />;
@@ -64,7 +63,7 @@ export default function BulkListScreen() {
 }
 
 function BulkList({ userId, vendorId }: { userId: string; vendorId: string }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();

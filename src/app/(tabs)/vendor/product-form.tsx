@@ -16,7 +16,7 @@ import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { categoryVisual } from '@/constants/categories';
-import { colors, layout, limits, priceFractionDigits, radius, spacing, typography } from '@/constants/theme';
+import { layout, limits, priceFractionDigits, radius, spacing } from '@/constants/theme';
 import { queryKeys } from '@/hooks/queries/keys';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useProduct } from '@/hooks/queries/useProducts';
@@ -32,7 +32,7 @@ import {
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { compressImage, getImageUrl, pickImages, uploadImage } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import {
   categoryIdSchema,
   fieldError,
@@ -105,7 +105,6 @@ function nextPosition(images: readonly DraftImage[]): number {
 }
 
 export default function ProductFormScreen() {
-  useThemeMode();
   const { vendor, session } = useAuth();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const productId = param(params.id);
@@ -182,7 +181,7 @@ function ProductEditor({
   userId: string;
   detail: ProductDetail | null;
 }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();

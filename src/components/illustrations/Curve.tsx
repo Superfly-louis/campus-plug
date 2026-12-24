@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { colors, decoration } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { decoration } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type CurveProps = {
   width?: number;
@@ -13,7 +13,7 @@ export function Curve({
   width = decoration.curveWidth,
   height = decoration.curveHeight,
 }: CurveProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Svg

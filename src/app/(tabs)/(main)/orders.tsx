@@ -16,6 +16,7 @@ import type { OrderListFilter } from '@/constants/orderStatus';
 import { spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useOrders, useOrdersRealtime } from '@/hooks/queries/useOrders';
+import { useTheme } from '@/lib/themeMode';
 
 type Segment = 'mine' | 'incoming';
 
@@ -24,6 +25,7 @@ function param(value: string | string[] | undefined): string {
 }
 
 export default function OrdersScreen() {
+  const { colors } = useTheme();
   const params = useLocalSearchParams<{ segment?: string | string[]; focus?: string | string[] }>();
   const focus = param(params.focus);
   const tabInset = useTabBarInset();
@@ -57,6 +59,7 @@ export default function OrdersScreen() {
         }}
         onEndReachedThreshold={0.4}
         refreshControl={refreshControlFor({
+          colors,
           onRefresh: () => {
             void orders.refetch();
           },

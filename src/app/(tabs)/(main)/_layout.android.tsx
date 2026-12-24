@@ -3,11 +3,11 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { colors, icon, layout, motion, radius, spacing, typography } from '@/constants/theme';
+import { icon, layout, motion, radius, spacing } from '@/constants/theme';
 import { useConversations } from '@/hooks/queries/useConversations';
 import { useIncomingPendingCount } from '@/hooks/queries/useOrders';
 import { useAuth } from '@/lib/auth';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme, useThemeMode } from '@/lib/themeMode';
 
 const tabs = [
   { name: 'index', href: '/' as Href, label: 'Home', icon: 'house' as IconName },
@@ -27,6 +27,7 @@ function badge(count: number): string | undefined {
 }
 
 function AndroidTabBar() {
+  const { colors } = useTheme();
   const { mode } = useThemeMode();
   const light = mode === 'light';
   const insets = useSafeAreaInsets();
@@ -98,7 +99,7 @@ function TabButton({
   idle: 'ink' | 'periwinkle';
   label: string;
 }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const tint = active ? 'textOnPrimary' : idle;
   return (
     <Pressable
@@ -152,7 +153,7 @@ function TabButton({
 }
 
 export default function AndroidTabLayout() {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ flex: 1 }}>

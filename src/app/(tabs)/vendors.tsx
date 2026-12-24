@@ -6,15 +6,15 @@ import { VendorCard, VendorCardSkeleton } from '@/components/marketplace/VendorC
 import { Screen } from '@/components/ui/Screen';
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { useTabBarInset } from '@/components/ui/TabBar';
-import { spacing, typography } from '@/constants/theme';
+import { spacing } from '@/constants/theme';
 import { useHomeVendors } from '@/hooks/queries/useVendors';
 import { toFriendlyError } from '@/lib/errors';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 const skeletons = ['one', 'two', 'three', 'four'] as const;
 
 export default function VendorsScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const tabInset = useTabBarInset();
   const home = useHomeVendors();
   const refreshing = home.isRefetching && !home.isPending;
@@ -28,6 +28,7 @@ export default function VendorsScreen() {
         keyExtractor={(vendor) => vendor.id}
         numColumns={2}
         refreshControl={refreshControlFor({
+          colors,
           onRefresh: () => {
             void home.refetch();
           },

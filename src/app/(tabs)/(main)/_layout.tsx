@@ -1,13 +1,12 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
-import { colors } from '@/constants/theme';
 import { useConversations } from '@/hooks/queries/useConversations';
 import { useIncomingPendingCount } from '@/hooks/queries/useOrders';
 import { useAuth } from '@/lib/auth';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 export default function TabLayout() {
-  useThemeMode();
+  const { colors } = useTheme();
   const { vendor } = useAuth();
   const incoming = useIncomingPendingCount(vendor?.status === 'approved');
   const incomingCount = incoming.data ?? 0;

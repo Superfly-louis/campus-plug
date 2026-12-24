@@ -16,13 +16,13 @@ import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { categoryVisual } from '@/constants/categories';
-import { colors, layout, motion, radius, spacing, typography } from '@/constants/theme';
+import { layout, motion, radius, spacing } from '@/constants/theme';
 import { useOpenConversation } from '@/hooks/queries/useConversations';
 import { useProduct } from '@/hooks/queries/useProducts';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { getImageUrl } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { shopIsVerified } from '@/lib/verification';
 
 function param(value: string | string[] | undefined): string {
@@ -30,7 +30,6 @@ function param(value: string | string[] | undefined): string {
 }
 
 function UnavailableProduct() {
-  useThemeMode();
   return (
     <Screen>
       <MarketplaceState
@@ -46,7 +45,7 @@ function UnavailableProduct() {
 }
 
 export default function ProductScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const id = param(params.id);
   const product = useProduct(id);
@@ -107,6 +106,7 @@ export default function ProductScreen() {
           contentInsetAdjustmentBehavior="never"
           contentContainerStyle={{ paddingBottom: spacing.xl }}
           refreshControl={refreshControlFor({
+            colors,
             onRefresh: () => {
               void product.refetch();
             },

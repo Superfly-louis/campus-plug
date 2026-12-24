@@ -1,13 +1,14 @@
 import { RefreshControl } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import type { Palette } from '@/constants/theme';
 
 type RefreshControlArgs = {
+  colors: Palette;
   refreshing: boolean;
   onRefresh: () => void;
 };
 
-export function refreshControlFor({ refreshing, onRefresh }: RefreshControlArgs) {
+export function refreshControlFor({ colors, refreshing, onRefresh }: RefreshControlArgs) {
   return (
     <RefreshControl
       colors={[colors.primary]}

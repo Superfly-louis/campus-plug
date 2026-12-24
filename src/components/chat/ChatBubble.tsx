@@ -1,8 +1,8 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { ReceiptMarks, type ReceiptState } from '@/components/chat/ReceiptMarks';
-import { colors, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type ChatBubbleProps = {
   body: string;
@@ -15,7 +15,7 @@ type ChatBubbleProps = {
 };
 
 export function ChatBubble({ body, time, mine, pending = false, failed = false, receipt = null, onRetry }: ChatBubbleProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   return (
     <View style={{ alignItems: mine ? 'flex-end' : 'flex-start', gap: spacing.xxs }}>
       <View

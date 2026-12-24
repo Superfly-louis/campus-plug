@@ -4,9 +4,9 @@ import { PriceText } from '@/components/marketplace/PriceText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { TextField } from '@/components/ui/TextField';
-import { colors, spacing, typography } from '@/constants/theme';
+import { spacing } from '@/constants/theme';
 import type { AdminProduct, ProductModerationStatus } from '@/lib/api/admin';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 type ProductModerationCardProps = {
   product: AdminProduct;
@@ -39,7 +39,7 @@ export function ProductModerationCard({
   onStartRemove,
   onConfirmRemove,
 }: ProductModerationCardProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const shop = product.shopName.trim() || 'Shop';
   const removed = product.status === 'removed_by_admin';
   return (

@@ -5,8 +5,8 @@ import { Modal, Pressable, ScrollView, View, type ScrollViewInstance } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/ui/Icon';
-import { colors, layout, marketplace, motion, radius, spacing } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, marketplace, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type ImageCarouselProps = {
   images: readonly string[];
@@ -14,7 +14,7 @@ type ImageCarouselProps = {
 };
 
 export function ImageCarousel({ images, accessibilityLabel = 'Product photos' }: ImageCarouselProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   const viewerRef = useRef<ScrollViewInstance>(null);
   const openIndex = useRef(0);
   const [width, setWidth] = useState(0);

@@ -16,7 +16,7 @@ import Animated, {
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { colors } from '@/constants/theme';
+import { themes } from '@/constants/theme';
 
 /**
  * The launch story, told with the pieces of the real logo:
@@ -39,7 +39,8 @@ const art = {
 const logoWidth = 240;
 const S = logoWidth / 428;
 const logoHeight = Math.round(338 * S);
-const lime = colors.primary;
+// Lime and violet are the same in both themes.
+const { primary: lime, violet } = themes.dark.colors;
 // Matches the native splash in app.json. Pure lime is too faint on it for thin lines.
 const backdrop = '#FFFFFF';
 const limeDeep = '#8FD91F';
@@ -454,7 +455,7 @@ function Glow({ t }: { t: SharedValue<number> }) {
           <RadialGradient cx="50%" cy="50%" id="splashGlow" r="50%">
             <Stop offset="0" stopColor="#D9FFA0" stopOpacity={0.5} />
             <Stop offset="0.4" stopColor="#7C5CFF" stopOpacity={0.34} />
-            <Stop offset="1" stopColor={colors.violet} stopOpacity={0} />
+            <Stop offset="1" stopColor={violet} stopOpacity={0} />
           </RadialGradient>
         </Defs>
         <Circle cx={220} cy={220} fill="url(#splashGlow)" r={220} />
@@ -796,7 +797,7 @@ const styles = StyleSheet.create({
   },
   bandViolet: {
     width: 22,
-    backgroundColor: colors.violet,
+    backgroundColor: violet,
   },
   bandLime: {
     width: BAND - 22,
@@ -865,7 +866,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F7F4FF',
   },
   windowLit: {
-    backgroundColor: colors.violet,
+    backgroundColor: violet,
   },
   windowWarm: {
     backgroundColor: limeDeep,
@@ -948,7 +949,7 @@ const styles = StyleSheet.create({
     height: 120,
     borderRadius: 60,
     borderWidth: 3,
-    borderColor: colors.violet,
+    borderColor: violet,
   },
   spark: {
     position: 'absolute',

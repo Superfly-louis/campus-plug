@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { colors, icon, layout, radius } from '@/constants/theme';
+import { icon, layout, radius, type Palette } from '@/constants/theme';
 
 import { illustrations, type IllustrationName } from './registry';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 type IllustrationProps = {
   name: IllustrationName;
@@ -46,9 +46,9 @@ function Placeholder({
   width: number | '100%';
   height?: number | '100%';
   glyph: IconName;
-  tint: keyof typeof colors;
+  tint: keyof Palette;
 }) {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <View
       accessibilityLabel={labels[name]}
@@ -78,7 +78,6 @@ export function Illustration({
   contentFit = 'contain',
   contentPosition = 'center',
 }: IllustrationProps) {
-  useThemeMode();
   const asset = illustrations[name];
   const displayWidth = fill ? '100%' : (width ?? asset.width);
   const displayHeight = fill

@@ -3,9 +3,9 @@ import { Pressable, Text, View } from 'react-native';
 import { ReceiptMarks, receiptState } from '@/components/chat/ReceiptMarks';
 import { UnreadBadge } from '@/components/chat/UnreadBadge';
 import { Avatar } from '@/components/ui/Avatar';
-import { colors, layout, spacing, typography } from '@/constants/theme';
+import { layout, spacing } from '@/constants/theme';
 import { useOnline } from '@/lib/presence';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 type ConversationRowProps = {
   name: string;
@@ -30,7 +30,7 @@ export function ConversationRow({
   unreadCount,
   onPress,
 }: ConversationRowProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const shown = name.trim().length > 0 ? name : 'Deleted user';
   const online = useOnline(counterpartId);
   const unread = unreadCount > 0;

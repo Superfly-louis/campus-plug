@@ -12,16 +12,16 @@ import { Screen } from '@/components/ui/Screen';
 import { ShellHeader } from '@/components/ui/ShellHeader';
 import { StatTile } from '@/components/ui/StatTile';
 import { SUPPORT_URL } from '@/constants/config';
-import { colors, icon, layout, spacing, typography } from '@/constants/theme';
+import { icon, layout, spacing } from '@/constants/theme';
 import { useConversations } from '@/hooks/queries/useConversations';
 import { useProfileStats } from '@/hooks/useProfileStats';
 import { useAuth } from '@/lib/auth';
 import { getImageUrl } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { shopIsVerified } from '@/lib/verification';
 
 export default function ProfileScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const { profile, vendor, signOut } = useAuth();
   const stats = useProfileStats();
   const conversations = useConversations();

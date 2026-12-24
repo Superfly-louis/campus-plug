@@ -1,6 +1,8 @@
 import { Platform, type ColorValue, type ViewProps } from 'react-native';
 import { GlassView, isGlassEffectAPIAvailable } from 'expo-glass-effect';
 
+import { useThemeMode } from '@/lib/themeMode';
+
 let glass: boolean | undefined;
 
 export function liquidGlassAvailable(): boolean {
@@ -33,9 +35,10 @@ export function GlassSurface({
   children,
   ...rest
 }: GlassSurfaceProps) {
+  const { mode } = useThemeMode();
   return (
     <GlassView
-      colorScheme="dark"
+      colorScheme={mode}
       glassEffectStyle={effect}
       isInteractive={interactive}
       tintColor={tint}

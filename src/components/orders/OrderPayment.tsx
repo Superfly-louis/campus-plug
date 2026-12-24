@@ -10,13 +10,13 @@ import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { InlineError } from '@/components/ui/InlineError';
 import { TextField } from '@/components/ui/TextField';
-import { colors, radius, spacing, typography } from '@/constants/theme';
+import { radius, spacing } from '@/constants/theme';
 import { useCreatePayment, useLatestPayment, useSubmitPaymentCode, useVerifyPayment } from '@/hooks/queries/usePayments';
 import type { OrderSummary } from '@/lib/api/orders';
 import type { MobileMoneyProvider } from '@/lib/api/payments';
 import { toFriendlyError } from '@/lib/errors';
 import { formatPesewas } from '@/lib/format';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { phoneSchema } from '@/lib/validation';
 
 const wallets: readonly { id: MobileMoneyProvider; label: string }[] = [
@@ -56,6 +56,7 @@ function countdown(ms: number): string {
 }
 
 function FeeLine({ label, pesewas }: { label: string; pesewas: number | null }) {
+  const { typography } = useTheme();
   if (pesewas == null) return null;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
@@ -66,7 +67,7 @@ function FeeLine({ label, pesewas }: { label: string; pesewas: number | null }) 
 }
 
 export function OrderPayment({ order, isBuyer, isVendor }: OrderPaymentProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const online = order.paymentMethod === 'paystack';
   const timeLeft = useTimeLeft(online ? order.paymentDueAt : null);
   const payment = useLatestPayment(order.id, online);

@@ -12,14 +12,14 @@ import { Screen } from '@/components/ui/Screen';
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { useTabBarInset } from '@/components/ui/TabBar';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { spacing, typography } from '@/constants/theme';
+import { spacing } from '@/constants/theme';
 import { useMarkNotificationRead, useNotifications, useNotificationsRealtime } from '@/hooks/queries/useNotifications';
 import type { AppNotification } from '@/lib/api/notifications';
 import { toFriendlyError } from '@/lib/errors';
 import { formatDateTime } from '@/lib/format';
 
 import type { Json } from '../../../types/database.types';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 function textValue(data: Json, key: string): string {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) return '';
@@ -63,7 +63,7 @@ function openNotification(item: AppNotification) {
 }
 
 export default function NotificationsScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const tabInset = useTabBarInset();
   const notifications = useNotifications();
   const markRead = useMarkNotificationRead();
@@ -96,6 +96,7 @@ export default function NotificationsScreen() {
         }}
         onEndReachedThreshold={0.4}
         refreshControl={refreshControlFor({
+          colors,
           onRefresh: () => {
             void notifications.refetch();
           },

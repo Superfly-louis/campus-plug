@@ -20,11 +20,11 @@ import { Screen } from '@/components/ui/Screen';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { actionStatus, orderPaymentLabel, orderStatus, type DbOrderStatus, type OrderAction } from '@/constants/orderStatus';
 import { SUPPORT_URL } from '@/constants/config';
-import { colors, icon, layout, radius, spacing, typography } from '@/constants/theme';
+import { icon, layout, radius, spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { useOrder, useOrdersRealtime, useUpdateOrderStatus } from '@/hooks/queries/useOrders';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 function param(value: string | string[] | undefined): string {
   return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
@@ -78,7 +78,7 @@ const progressCopy: Record<DbOrderStatus, { buyer: string; vendor: string }> = {
 };
 
 function DetailRow({ icon: iconName, label, value }: { icon: IconName; label: string; value: string }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
       <View
@@ -102,7 +102,7 @@ function DetailRow({ icon: iconName, label, value }: { icon: IconName; label: st
 }
 
 export default function OrderDetailScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const id = param(params.id);
   const { session } = useAuth();

@@ -1,7 +1,7 @@
 import { Pressable, Text } from 'react-native';
 
-import { colors, layout, motion, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type ChipProps = {
   label: string;
@@ -10,7 +10,7 @@ type ChipProps = {
 };
 
 export function Chip({ label, active = false, onPress }: ChipProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"

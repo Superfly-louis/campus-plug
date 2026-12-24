@@ -1,8 +1,8 @@
 import { Text, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { colors, layout, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, radius, spacing, type Palette } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type StatusTone = 'info' | 'warning' | 'danger';
 
@@ -11,14 +11,14 @@ type StatusBannerProps = {
   message: string;
 };
 
-const tones: Record<StatusTone, { icon: IconName; color: keyof typeof colors }> = {
+const tones: Record<StatusTone, { icon: IconName; color: keyof Palette }> = {
   info: { icon: 'info', color: 'info' },
   warning: { icon: 'triangle-alert', color: 'warning' },
   danger: { icon: 'triangle-alert', color: 'danger' },
 };
 
 export function StatusBanner({ tone, message }: StatusBannerProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const paint = tones[tone];
   return (
     <View

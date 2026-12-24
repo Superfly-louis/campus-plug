@@ -8,17 +8,17 @@ import { Button } from '@/components/ui/Button';
 import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, layout, spacing, typography } from '@/constants/theme';
+import { layout, spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { emailSchema, fieldError, fullNameSchema, passwordSchema } from '@/lib/validation';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 function shown(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
 export default function SignUpScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const { signUp } = useAuth();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');

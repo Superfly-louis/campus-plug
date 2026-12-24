@@ -1,10 +1,10 @@
 import { Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 export function UnreadBadge({ count }: { count: number }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   if (count <= 0) return null;
   const label = count > 99 ? '99+' : String(count);
   return (

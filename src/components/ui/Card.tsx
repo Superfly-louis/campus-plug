@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { colors, layout, radius, shadows, spacing } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, radius, shadows, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type CardProps = {
   children: ReactNode;
@@ -10,7 +10,7 @@ type CardProps = {
 };
 
 export function Card({ children, padded = true }: CardProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <View
       style={{

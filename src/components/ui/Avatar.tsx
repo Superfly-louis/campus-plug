@@ -1,8 +1,8 @@
 import { Image } from 'expo-image';
 import { Pressable, Text, View } from 'react-native';
 
-import { colors, control, layout, motion, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { control, layout, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type AvatarSize = 'md' | 'lg';
 
@@ -28,7 +28,7 @@ function initials(name: string | null | undefined): string {
 }
 
 export function Avatar({ name, uri, size = 'md', online = false, onPress }: AvatarProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const dimension = sizes[size];
   const inner = dimension - layout.ringWidth * 2;
   const photo = uri?.trim() ? uri.trim() : null;

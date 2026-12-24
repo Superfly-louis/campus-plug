@@ -8,16 +8,16 @@ import { IconButton } from '@/components/ui/IconButton';
 import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { limits, typography } from '@/constants/theme';
+import { limits } from '@/constants/theme';
 import { useUpdateShop } from '@/hooks/queries/useVendors';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { compressImage, getImageUrl, pickImages, uploadImage } from '@/lib/images';
 import { fieldError, shopDescriptionSchema, shopNameSchema } from '@/lib/validation';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 export default function EditShopScreen() {
-  useThemeMode();
+  const { typography } = useTheme();
   const { vendor, session } = useAuth();
   const updateShop = useUpdateShop();
   const [shopName, setShopName] = useState(vendor?.shop_name ?? '');

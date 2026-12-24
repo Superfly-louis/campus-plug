@@ -1,10 +1,9 @@
 import { Stack } from 'expo-router';
 
-import { colors } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 export default function VendorLayout() {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}

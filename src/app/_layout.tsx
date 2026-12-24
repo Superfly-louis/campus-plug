@@ -12,17 +12,17 @@ import { Button } from '@/components/ui/Button';
 import { InlineError } from '@/components/ui/InlineError';
 import { OfflineBanner } from '@/components/ui/OfflineBanner';
 import { Screen } from '@/components/ui/Screen';
-import { colors, layout, query, spacing, typography } from '@/constants/theme';
+import { layout, query, spacing, themes } from '@/constants/theme';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { entryPath } from '@/lib/entry';
 import { PresenceProvider } from '@/lib/presence';
-import { ThemeModeProvider, useThemeMode } from '@/lib/themeMode';
+import { ThemeModeProvider, useTheme, useThemeMode } from '@/lib/themeMode';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 220, fade: true });
-void SystemUI.setBackgroundColorAsync(colors.background);
+void SystemUI.setBackgroundColorAsync(themes.dark.colors.background);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -81,7 +81,7 @@ function ThemeStatus() {
 }
 
 function SetupRequired({ fontsReady }: { fontsReady: boolean }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   useEffect(() => {
     if (fontsReady) void SplashScreen.hideAsync();
   }, [fontsReady]);
@@ -103,7 +103,7 @@ function SetupRequired({ fontsReady }: { fontsReady: boolean }) {
 }
 
 function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const { ready, session, profile, profileError, linkError, clearLinkError, recovery, refreshProfile, signOut } =
     useAuth();
   const [introDone, setIntroDone] = useState(false);

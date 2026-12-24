@@ -13,7 +13,7 @@ import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { categoryVisual } from '@/constants/categories';
-import { colors, radius, spacing, typography } from '@/constants/theme';
+import { radius, spacing } from '@/constants/theme';
 import {
   useBuyerRequest,
   useCloseBuyerRequest,
@@ -25,7 +25,7 @@ import type { BuyerRequestStatus } from '@/lib/api/requests';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { formatOrderDate } from '@/lib/format';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { fieldError, requestOfferSchema, requestRemovalSchema } from '@/lib/validation';
 
 const statusLabel: Record<BuyerRequestStatus, string> = {
@@ -49,7 +49,7 @@ function offerLabel(count: number): string {
 }
 
 export default function RequestDetailScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id?: string | string[] }>();
   const requestId = param(id);

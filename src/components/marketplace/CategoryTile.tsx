@@ -1,8 +1,8 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { colors, icon, layout, motion, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { icon, layout, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type CategoryTileProps = {
   icon: IconName;
@@ -21,7 +21,7 @@ export function CategoryTile({
   onPress,
   accessibilityLabel,
 }: CategoryTileProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const name = label.replace('\n', ' ');
 
   return (

@@ -9,8 +9,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { colors, gradientAxis, gradients, icon, layout, marketplace, motion, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { gradientAxis, icon, layout, marketplace, motion, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type VendorCardProps = OptionalMetaProps & {
   name: string;
@@ -44,7 +44,7 @@ export function VendorCard({
   wished,
   onToggleWishlist,
 }: VendorCardProps) {
-  useThemeMode();
+  const { colors, typography, gradients } = useTheme();
   const explore = variant === 'explore';
   const overlap = layout.minTouchTarget / 2;
 
@@ -153,7 +153,6 @@ export function VendorCard({
 }
 
 export function VendorCardSkeleton({ fill = false }: { fill?: boolean }) {
-  useThemeMode();
   return (
     <View style={{ width: fill ? '100%' : marketplace.vendorCardWidth }}>
       <Skeleton height={marketplace.coverHeight + spacing.huge} rounded="xl" />

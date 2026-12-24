@@ -11,6 +11,7 @@ import { useTabBarInset } from '@/components/ui/TabBar';
 import { spacing } from '@/constants/theme';
 import { useConversations, useConversationsRealtime } from '@/hooks/queries/useConversations';
 import { formatDayLabel, formatTime } from '@/lib/format';
+import { useTheme } from '@/lib/themeMode';
 
 function listTime(value: string | null): string {
   if (!value) return '';
@@ -18,6 +19,7 @@ function listTime(value: string | null): string {
 }
 
 export default function MessagesScreen() {
+  const { colors } = useTheme();
   const tabInset = useTabBarInset();
   const conversations = useConversations();
   useConversationsRealtime();
@@ -34,6 +36,7 @@ export default function MessagesScreen() {
         keyExtractor={(item) => item.id}
         style={{ flex: 1 }}
         refreshControl={refreshControlFor({
+          colors,
           onRefresh: () => {
             void conversations.refetch();
           },

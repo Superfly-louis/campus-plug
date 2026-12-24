@@ -12,7 +12,7 @@ import { OrderSheet } from '@/components/orders/OrderSheet';
 import { Avatar } from '@/components/ui/Avatar';
 import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/ui/Screen';
-import { colors, layout, limits, radius, spacing, typography } from '@/constants/theme';
+import { layout, limits, radius, spacing } from '@/constants/theme';
 import { useMarkConversationReadWhenFocused, useConversations } from '@/hooks/queries/useConversations';
 import { useConversationRealtime, useMessages, useSendMessage } from '@/hooks/queries/useMessages';
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
@@ -20,7 +20,7 @@ import type { ChatMessage } from '@/lib/api/messages';
 import { useAuth } from '@/lib/auth';
 import { useOnline } from '@/lib/presence';
 import { formatDayLabel, formatTime } from '@/lib/format';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 function param(value: string | string[] | undefined): string {
   return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
@@ -45,7 +45,7 @@ function threadRows(messages: ChatMessage[]): ThreadRow[] {
 }
 
 export default function ChatScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const params = useLocalSearchParams<{ conversationId?: string | string[] }>();
   const conversationId = param(params.conversationId);
   const { session } = useAuth();

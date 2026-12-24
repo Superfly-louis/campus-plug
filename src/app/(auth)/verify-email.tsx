@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/Button';
 import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, layout, limits, motion, typography } from '@/constants/theme';
+import { layout, limits, motion } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { fieldError, otpSchema } from '@/lib/validation';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 function shown(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
@@ -24,7 +24,7 @@ function firstString(value: string | string[] | undefined): string {
 }
 
 export default function VerifyEmailScreen() {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const { email: emailParam } = useLocalSearchParams<{ email?: string | string[] }>();
   const email = firstString(emailParam);
   const { verifyEmailCode, resendSignupCode } = useAuth();

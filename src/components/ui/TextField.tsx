@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Pressable, Text, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { colors, icon as iconSize, layout, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { icon as iconSize, layout, radius, spacing } from '@/constants/theme';
+import { useTheme, useThemeMode } from '@/lib/themeMode';
 
 type TextFieldProps = {
   label?: string;
@@ -44,7 +44,8 @@ export function TextField({
   editable = true,
   multiline = false,
 }: TextFieldProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
+  const { mode } = useThemeMode();
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
   const paper = tone === 'paper';
@@ -81,7 +82,7 @@ export function TextField({
           placeholder={placeholder}
           placeholderTextColor={paper ? colors.inkMuted : colors.textMuted}
           cursorColor={paper ? colors.ink : colors.textPrimary}
-          keyboardAppearance={paper ? 'light' : 'dark'}
+          keyboardAppearance={paper ? 'light' : mode}
           selectionColor={paper ? colors.violet : colors.primary}
           secureTextEntry={secure && hidden}
           keyboardType={keyboardType}

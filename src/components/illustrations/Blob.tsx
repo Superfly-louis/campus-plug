@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { colors, decoration } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { decoration } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 type BlobProps = {
   width?: number;
@@ -10,7 +10,7 @@ type BlobProps = {
 };
 
 export function Blob({ width = decoration.blobWidth, height = decoration.blobHeight }: BlobProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Svg width={width} height={height} viewBox={`0 0 ${decoration.blobWidth} ${decoration.blobHeight}`}>

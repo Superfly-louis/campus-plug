@@ -8,11 +8,11 @@ import { IconButton } from '@/components/ui/IconButton';
 import { InlineError } from '@/components/ui/InlineError';
 import { TextField } from '@/components/ui/TextField';
 import { categoryVisual } from '@/constants/categories';
-import { colors, radius, spacing, typography } from '@/constants/theme';
+import { radius, spacing } from '@/constants/theme';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useCampusShops, useCreateBuyerRequest } from '@/hooks/queries/useRequests';
 import { toFriendlyError } from '@/lib/errors';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { categoryIdSchema, fieldError, requestBodySchema, requestTitleSchema } from '@/lib/validation';
 
 type RequestComposerProps = {
@@ -30,7 +30,7 @@ export function RequestComposer({
   onClose,
   onCreated,
 }: RequestComposerProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const categories = useCategories();
   const shops = useCampusShops(visible);

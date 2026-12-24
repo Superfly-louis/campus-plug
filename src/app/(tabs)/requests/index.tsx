@@ -14,14 +14,14 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/orders/SegmentedControl';
 import { categoryVisual } from '@/constants/categories';
-import { limits, motion, spacing, typography } from '@/constants/theme';
+import { limits, motion, spacing } from '@/constants/theme';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useCampusRequests, useMyRequests } from '@/hooks/queries/useRequests';
 import type { BuyerRequest } from '@/lib/api/requests';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { formatOrderDate } from '@/lib/format';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 type Area = 'mine' | 'campus';
 
@@ -34,7 +34,7 @@ function offerLabel(count: number): string {
 }
 
 function RequestCard({ item, onPress }: { item: BuyerRequest; onPress: () => void }) {
-  useThemeMode();
+  const { typography } = useTheme();
   const category = categoryVisual(item.categorySlug, item.categoryName).label;
   const audience = item.targetShopName ? `For ${item.targetShopName}` : 'For anyone on campus';
   return (
@@ -65,7 +65,7 @@ function RequestCard({ item, onPress }: { item: BuyerRequest; onPress: () => voi
 }
 
 export default function RequestsScreen() {
-  useThemeMode();
+  const { typography } = useTheme();
   const { profile } = useAuth();
   const params = useLocalSearchParams<{
     vendorId?: string | string[];

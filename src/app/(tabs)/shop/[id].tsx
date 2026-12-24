@@ -16,14 +16,14 @@ import { Screen } from '@/components/ui/Screen';
 import { refreshControlFor } from '@/components/ui/RefreshSpinner';
 import { useTabBarInset } from '@/components/ui/TabBar';
 import { categoryVisual } from '@/constants/categories';
-import { colors, control, gradientAxis, gradients, layout, marketplace, motion, radius, spacing, typography } from '@/constants/theme';
+import { control, gradientAxis, layout, marketplace, motion, radius, spacing } from '@/constants/theme';
 import { useOpenConversation } from '@/hooks/queries/useConversations';
 import { useVendorProducts } from '@/hooks/queries/useProducts';
 import { useVendor } from '@/hooks/queries/useVendors';
 import { useAuth } from '@/lib/auth';
 import { toFriendlyError } from '@/lib/errors';
 import { getImageUrl } from '@/lib/images';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 import { shopIsVerified } from '@/lib/verification';
 
 function param(value: string | string[] | undefined): string {
@@ -31,7 +31,7 @@ function param(value: string | string[] | undefined): string {
 }
 
 export default function ShopScreen() {
-  useThemeMode();
+  const { colors, typography, gradients } = useTheme();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const id = param(params.id);
   const tabInset = useTabBarInset();
@@ -103,6 +103,7 @@ export default function ShopScreen() {
         keyExtractor={(item) => item.product.id}
         numColumns={2}
         refreshControl={refreshControlFor({
+          colors,
           onRefresh: () => {
             void shop.refetch();
             if (!paused) void products.refetch();

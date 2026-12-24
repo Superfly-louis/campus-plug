@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 
-import { colors, layout, radius, spacing, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { layout, radius, spacing } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 export type BadgeTone = 'lime' | 'violet' | 'food' | 'fashion' | 'tech' | 'services';
 
@@ -11,7 +11,7 @@ type BadgeProps = {
 };
 
 export function Badge({ label, tone = 'lime' }: BadgeProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const paint = {
     lime: { fill: colors.primary, text: colors.textOnPrimary },
     violet: { fill: colors.violet, text: colors.paper },

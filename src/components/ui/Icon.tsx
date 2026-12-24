@@ -48,8 +48,8 @@ import {
 } from 'lucide-react-native';
 import type { ComponentType } from 'react';
 
-import { colors, icon } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { icon, type Palette } from '@/constants/theme';
+import { useTheme } from '@/lib/themeMode';
 
 const icons = {
   house: House,
@@ -100,7 +100,7 @@ const icons = {
 } satisfies Record<string, ComponentType<LucideProps>>;
 
 export type IconName = keyof typeof icons;
-export type IconColor = keyof typeof colors;
+export type IconColor = keyof Palette;
 
 type IconProps = {
   name: IconName;
@@ -119,7 +119,7 @@ export function Icon({
   filled = false,
   accessibilityLabel,
 }: IconProps) {
-  useThemeMode();
+  const { colors } = useTheme();
   const Glyph = icons[name];
   return (
     <Glyph

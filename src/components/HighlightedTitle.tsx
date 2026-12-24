@@ -1,7 +1,6 @@
 import { Text, type TextStyle } from 'react-native';
 
-import { colors, typography } from '@/constants/theme';
-import { useThemeMode } from '@/lib/themeMode';
+import { useTheme } from '@/lib/themeMode';
 
 type TitleVariant = 'hero' | 'display' | 'h1' | 'h2';
 
@@ -17,12 +16,12 @@ type HighlightedTitleProps = {
 export function HighlightedTitle({
   children,
   highlight,
-  highlightColor = colors.primary,
+  highlightColor,
   variant = 'hero',
   color,
   style: extra,
 }: HighlightedTitleProps) {
-  useThemeMode();
+  const { colors, typography } = useTheme();
   const style = [typography[variant], color ? { color } : null, extra];
   if (!highlight) {
     return (
@@ -48,7 +47,7 @@ export function HighlightedTitle({
   return (
     <Text accessibilityRole="header" style={style}>
       {before}
-      <Text style={{ color: highlightColor }}>{match}</Text>
+      <Text style={{ color: highlightColor ?? colors.primary }}>{match}</Text>
       {after}
     </Text>
   );
