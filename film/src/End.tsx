@@ -1,22 +1,25 @@
-import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { AbsoluteFill, Img, staticFile, useVideoConfig } from 'remotion';
 
 import { c } from './brand';
 import { cue } from './cues';
+import { useTall } from './layout';
 import { easeIn, easeOut, expoOut, mix, overshoot, ring, seg } from './motion';
 import { Wipe } from './Journey';
 import { Skyline } from './Power';
 import { Note, PowerText } from './Type';
 
-const S = 1.2;
-const LEFT = 960 - (428 * S) / 2;
-const TOP = 62;
 const logo = (name: string) => staticFile(`logo/${name}.png`);
-const at = (left: number, top: number, width: number, height: number) =>
-  ({ position: 'absolute', left: left * S, top: top * S, width: width * S, height: height * S }) as const;
 
 /** The cart rolls home, the cap lands, and the line switches on. */
 export function End({ t }: { t: number }) {
+  const { width } = useVideoConfig();
+  const tall = useTall();
   if (t < cue.end - 0.25) return null;
+  const S = tall ? 1.28 : 1.2;
+  const left = width / 2 - (428 * S) / 2;
+  const top = tall ? 280 : 62;
+  const at = (x: number, y: number, w: number, h: number) =>
+    ({ position: 'absolute', left: x * S, top: y * S, width: w * S, height: h * S }) as const;
   const roll = expoOut(seg(t, cue.end + 0.16, cue.end + 0.95));
   const x = -1500 * (1 - roll);
   const brake = 9 * ring(t, cue.end + 0.5, 15, 5);
@@ -35,8 +38,8 @@ export function End({ t }: { t: number }) {
         <div
           style={{
             position: 'absolute',
-            left: LEFT,
-            top: TOP,
+            left,
+            top,
             width: 428 * S,
             height: 338 * S,
             transform: `translateX(${x}px)`,
@@ -76,24 +79,31 @@ export function End({ t }: { t: number }) {
           src={logo('word')}
           style={{
             position: 'absolute',
-            left: LEFT,
-            top: TOP + 272 * S,
+            left,
+            top: top + 272 * S,
             width: 428 * S,
             height: 66 * S,
             opacity: seg(word, 0, 0.4),
             transform: `translateY(${(1 - word) * 60}px) scale(${mix(0.8, 1, overshoot(seg(t, cue.end + 0.5, cue.end + 0.9)))})`,
           }}
         />
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 510, display: 'grid', justifyItems: 'center' }}>
-          <PowerText color={c.text} from={cue.endLine - 0.25} size={112} t={t} wide={114} dead>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: tall ? 820 : 510, display: 'grid', justifyItems: 'center' }}>
+          <PowerText color={c.text} from={cue.endLine - 0.25} size={tall ? 84 : 112} t={t} wide={114} dead>
             Your campus,
           </PowerText>
-          <PowerText color={c.violet} from={cue.endLine} off={c.border} size={112} t={t} wide={114}>
+          <PowerText color={c.violet} from={cue.endLine} off={c.border} size={tall ? 84 : 112} t={t} wide={114}>
             plugged in.
           </PowerText>
         </div>
-        <Note color={c.muted} from={cue.endNote} size={36} style={{ position: 'absolute', left: 0, right: 0, top: 758, textAlign: 'center' }} t={t}>
-          Coming to Android and iPhone.{' '}
+        <Note
+          color={c.muted}
+          from={cue.endNote}
+          size={tall ? 32 : 36}
+          style={{ position: 'absolute', left: 48, right: 48, top: tall ? 1060 : 758, textAlign: 'center' }}
+          t={t}
+        >
+          Coming to Android and iPhone.
+          <br />
           <span style={{ color: c.violet, fontWeight: 600 }}>campusplug.it.com</span>
         </Note>
       </AbsoluteFill>

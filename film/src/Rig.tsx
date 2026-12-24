@@ -1,17 +1,15 @@
 import type { CSSProperties } from 'react';
-import { Img, staticFile } from 'remotion';
+import { Img, staticFile, useVideoConfig } from 'remotion';
 
 import { c } from './brand';
 import { cue } from './cues';
+import { useTall } from './layout';
 import { easeInOut, easeOut, mix, overshoot, ring, seg } from './motion';
 
 /**
  * The app's launch splash, staged for the film. Same parts, same poses, slower
  * clock. Positions are in logo.png pixels and scaled by S.
  */
-const S = 1.62;
-const WIDTH = 428 * S;
-const HEIGHT = 338 * S;
 const LIFT = 118;
 const POP = cue.go + 0.12;
 
@@ -107,31 +105,35 @@ function cable(t: number) {
   return `M${x0} ${y0}C${x0 + dx * k0} ${y0 + dy * k0} ${x3 - k1 * Math.cos(b)} ${y3 - k1 * Math.sin(b)} ${x3} ${y3}`;
 }
 
-const at = (left: number, top: number, width: number, height: number): CSSProperties => ({
-  position: 'absolute',
-  left: left * S,
-  top: top * S,
-  width: width * S,
-  height: height * S,
-});
-
-const body: CSSProperties = {
-  position: 'absolute',
-  inset: 0,
-  transformOrigin: `${PIVOT.x * S}px ${PIVOT.y * S}px`,
-};
-
 /** Where the socket meets the plug, on screen. The lights spread from here. */
-export function socketPoint(t: number) {
-  return { x: rigX(t) - WIDTH / 2 + COUPLER.x * S, y: 540 + 20 - HEIGHT / 2 + COUPLER.bottom * S };
-}
-
-/** The rig waits on the right beside the headline, then takes the centre once it has power. */
-function rigX(t: number) {
-  return 960 + 400 * (1 - easeInOut(seg(t, cue.click + 0.1, cue.hit + 0.55)));
+export function socketPoint(t: number, tall: boolean, width: number, height: number) {
+  const S = tall ? 1.28 : 1.62;
+  const rigWidth = 428 * S;
+  const rigHeight = 338 * S;
+  const x = tall ? width / 2 : width / 2 + 400 * (1 - easeInOut(seg(t, cue.click + 0.1, cue.hit + 0.55)));
+  const y = tall ? 1180 : height / 2 + 20;
+  return { x: x - rigWidth / 2 + COUPLER.x * S, y: y - rigHeight / 2 + COUPLER.bottom * S };
 }
 
 export function Rig({ t }: { t: number }) {
+  const { width, height } = useVideoConfig();
+  const tall = useTall();
+  const S = tall ? 1.28 : 1.62;
+  const rigWidth = 428 * S;
+  const rigHeight = 338 * S;
+  const at = (left: number, top: number, w: number, h: number): CSSProperties => ({
+    position: 'absolute',
+    left: left * S,
+    top: top * S,
+    width: w * S,
+    height: h * S,
+  });
+  const body: CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    transformOrigin: `${PIVOT.x * S}px ${PIVOT.y * S}px`,
+  };
+
   const cart = cartPose(t);
   const late = cartPose(t - 0.085 * seg(t, cue.go, cue.go + 0.085));
   const plug = plugPose(t);
@@ -146,7 +148,6 @@ export function Rig({ t }: { t: number }) {
   const couplerY = -560 * (1 - drop) - 700 * retreat + 14 * ring(t, cue.wake + 0.32, 22, 9) - 9 * S * ring(t, cue.click, 34, 10);
   const cordU = seg(t, cue.click - 0.04, cue.surge + 0.04);
 
-  // The plug lights when it lands, the cart when the current reaches it.
   const plugLight = mix(0.62, 1, seg(t, cue.click, cue.click + 0.06));
   const cartLight = mix(0.42, 1, seg(t, cue.hit, cue.hit + 0.07));
 
@@ -158,14 +159,17 @@ export function Rig({ t }: { t: number }) {
   const sparkStart = t >= POP ? POP : cue.click;
   const sparkU = seg(t, sparkStart, sparkStart + 0.4);
 
+  const x = tall ? width / 2 : width / 2 + 400 * (1 - easeInOut(seg(t, cue.click + 0.1, cue.hit + 0.55)));
+  const y = tall ? 1180 : height / 2 + 20;
+
   return (
     <div
       style={{
         position: 'absolute',
-        left: rigX(t) - WIDTH / 2,
-        top: 540 + 20 - HEIGHT / 2,
-        width: WIDTH,
-        height: HEIGHT,
+        left: x - rigWidth / 2,
+        top: y - rigHeight / 2,
+        width: rigWidth,
+        height: rigHeight,
         transform: `translate(${kick}px, ${kick * 0.6 + 60 * push + 700 * enter}px) scale(${1 + 0.16 * push + 0.05 * ring(t, cue.hit, 14, 7)})`,
       }}
     >
@@ -217,20 +221,20 @@ export function Rig({ t }: { t: number }) {
               position: 'absolute',
               left: 0,
               top: s.y * S,
-              width: s.width,
+              width: s.width * (S / 1.62),
               height: 9,
               borderRadius: 5,
               background: s.color,
               opacity: u * 0.9,
-              transform: `translateX(${(cartPose(t - s.delay * 0.5).x + 110) * S - s.width}px) scaleX(${u})`,
+              transform: `translateX(${(cartPose(t - s.delay * 0.5).x + 110) * S - s.width * (S / 1.62)}px) scaleX(${u})`,
             }}
           />
         );
       })}
 
       <svg
-        width={WIDTH}
-        height={HEIGHT}
+        width={rigWidth}
+        height={rigHeight}
         viewBox="0 0 428 338"
         style={{ position: 'absolute', overflow: 'visible', filter: `brightness(${plugLight})` }}
         fill="none"
@@ -345,7 +349,6 @@ export function Rig({ t }: { t: number }) {
       {letters.map(([l, r], i) => {
         const start = cue.hit + 0.08 + i * 0.05;
         const hop = Math.sin(Math.PI * seg(t, start, start + 0.24));
-        // Swept off by the wipe that follows the cart.
         const swept = easeIn2(seg(t, cue.go + 0.14 + i * 0.012, cue.go + 0.6 + i * 0.012));
         return (
           <div

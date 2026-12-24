@@ -1,20 +1,22 @@
-import { AbsoluteFill, staticFile } from 'remotion';
+import { AbsoluteFill, staticFile, useVideoConfig } from 'remotion';
 
 import { c, font } from './brand';
 import { cue } from './cues';
+import { useTall } from './layout';
 import { blend, easeOut, expoOut, mix, ring, seg } from './motion';
 import { Rig, socketPoint } from './Rig';
 import { PowerText } from './Type';
 
 const words = [
-  { text: 'Lunch.', size: 390, photo: 'promo-food', zoom: '125%', position: '92% 58%' },
-  { text: 'Outfits.', size: 335, photo: 'cat-fashion', zoom: 'cover', position: '50% 40%' },
-  { text: 'Braids.', size: 350, photo: 'cat-services', zoom: 'cover', position: '50% 45%' },
-  { text: 'Textbooks.', size: 238, photo: 'cat-study', zoom: 'cover', position: '50% 40%' },
+  { text: 'Lunch.', size: 390, tall: 168, photo: 'promo-food', zoom: '125%', position: '92% 58%' },
+  { text: 'Outfits.', size: 335, tall: 148, photo: 'cat-fashion', zoom: 'cover', position: '50% 40%' },
+  { text: 'Braids.', size: 350, tall: 156, photo: 'cat-services', zoom: 'cover', position: '50% 45%' },
+  { text: 'Textbooks.', size: 238, tall: 92, photo: 'cat-study', zoom: 'cover', position: '50% 40%' },
 ] as const;
 
 /** One word per hit, with the thing itself showing faintly through unlit letters. */
 function Word({ t, index }: { t: number; index: number }) {
+  const tall = useTall();
   const from = cue.words[index]!;
   const to = cue.words[index + 1] ?? cue.campus;
   if (t < from || t >= to) return null;
@@ -24,9 +26,9 @@ function Word({ t, index }: { t: number; index: number }) {
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
       <div
         style={{
-          padding: '40px 60px',
+          padding: tall ? '24px 28px' : '40px 60px',
           fontFamily: font.display,
-          fontSize: word.size,
+          fontSize: tall ? word.tall : word.size,
           lineHeight: 1,
           letterSpacing: '-0.03em',
           whiteSpace: 'nowrap',
@@ -37,7 +39,7 @@ function Word({ t, index }: { t: number; index: number }) {
           backgroundClip: 'text',
           WebkitBackgroundClip: 'text',
           color: 'transparent',
-          transform: `scale(${mix(1, 1.05, seg(t, from, to))}) translateY(-60px)`,
+          transform: `scale(${mix(1, 1.05, seg(t, from, to))}) translateY(${tall ? -180 : -60}px)`,
         }}
       >
         {word.text}
@@ -60,21 +62,22 @@ const buildings = [0, 1, 2].flatMap((n) => block.map((b, i) => ({ ...b, key: n *
 type SkylineProps = { t: number; day: number; litAt: number; rise: number; sink?: number };
 
 export function Skyline({ t, day, litAt, rise, sink = 0 }: SkylineProps) {
+  const tall = useTall();
   const wall = blend(c.nightBuilding, '#E6E0FC', day);
   const pane = blend('#221650', '#F7F4FF', day);
+  const grow = tall ? 2.35 : 1.9;
   return (
     <div
       style={{
         position: 'absolute',
         inset: 'auto 0 0 0',
-        height: 300,
+        height: tall ? 380 : 300,
         transform: `translateY(${330 * (1 - rise) + 340 * sink - 12 * ring(t, litAt, 28, 9)}px)`,
       }}
     >
       {buildings.map((b) => {
         const start = litAt + 0.04 + b.order * 0.09;
         const u = seg(t, start, start + 0.22);
-        // One failed flicker before the lights hold.
         const lit = u === 0 ? 0 : u < 0.3 ? 0.9 : u < 0.55 ? 0.15 : 1;
         return (
           <div
@@ -84,7 +87,7 @@ export function Skyline({ t, day, litAt, rise, sink = 0 }: SkylineProps) {
               bottom: 24,
               left: `${b.x}%`,
               width: `${b.w}%`,
-              height: b.height * 1.9,
+              height: b.height * grow,
               borderRadius: '8px 8px 0 0',
               background: wall,
             }}
@@ -128,19 +131,27 @@ export function Skyline({ t, day, litAt, rise, sink = 0 }: SkylineProps) {
 const blendAlpha = (under: string, over: string, a: number) => `color-mix(in srgb, ${over} ${Math.round(a * 100)}%, ${under})`;
 
 export function Power({ t }: { t: number }) {
+  const { width, height } = useVideoConfig();
+  const tall = useTall();
   if (t > cue.go + 1) return null;
-  const socket = socketPoint(cue.click);
-  const flood = easeOut(seg(t, cue.click + 0.01, cue.click + 0.42)) * 2200;
+  const socket = socketPoint(cue.click, tall, width, height);
+  const flood = easeOut(seg(t, cue.click + 0.01, cue.click + 0.42)) * (tall ? 2600 : 2200);
   return (
     <AbsoluteFill style={{ background: c.night }}>
       {words.map((word, index) => (
         <Word key={word.text} index={index} t={t} />
       ))}
-      <div style={{ position: 'absolute', left: 130, top: 250 }}>
-        <PowerText dead t={t} from={cue.campus} size={112} color={c.white} wide={112}>
+      <div
+        style={
+          tall
+            ? { position: 'absolute', left: 72, right: 72, top: 280, textAlign: 'center' }
+            : { position: 'absolute', left: 130, top: 250 }
+        }
+      >
+        <PowerText dead t={t} from={cue.campus} size={tall ? 92 : 112} color={c.white} wide={112}>
           It&rsquo;s all<br />on campus.
         </PowerText>
-        <PowerText dead t={t} from={cue.unplugged} size={112} color="#7C6BC4" wide={112} style={{ marginTop: 24 }}>
+        <PowerText dead t={t} from={cue.unplugged} size={tall ? 92 : 112} color="#7C6BC4" wide={112} style={{ marginTop: 24 }}>
           Just not
           <br />
           connected.

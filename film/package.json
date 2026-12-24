@@ -8,6 +8,7 @@
     "assets": "node scripts/make-assets.mjs",
     "sound": "node scripts/make-sound.mjs",
     "render": "npm run assets && npm run sound && remotion render src/index.tsx LaunchFilm out/campus-plug-launch.mp4 --crf=16",
+    "render:vertical": "remotion render src/index.tsx LaunchFilmVertical out/campus-plug-launch-vertical.mp4 --crf=16",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

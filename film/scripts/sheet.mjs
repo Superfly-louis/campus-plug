@@ -8,8 +8,10 @@ import sharp from 'sharp';
 const [video, out, columns, ...times] = process.argv.slice(2);
 const dir = mkdtempSync(path.join(tmpdir(), 'sheet-'));
 const cols = Number(columns);
-const w = Math.floor(1920 / cols);
-const h = Math.round((w * 9) / 16);
+const probe = execFileSync('npx', ['remotion', 'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', `"${video}"`], { shell: true, encoding: 'utf8' });
+const [vw, vh] = probe.trim().split(',').map(Number);
+const w = Math.floor((vw > vh ? 1920 : 1080) / cols);
+const h = Math.round((w * vh) / vw);
 const tiles = times.map((t, i) => {
   const file = path.join(dir, `${i}.png`);
   execFileSync('npx', ['remotion', 'ffmpeg', '-loglevel', 'error', '-ss', t, '-i', `"${video}"`, '-frames:v', '1', '-vf', `scale=${w}:${h}`, `"${file}"`], { shell: true, stdio: ['ignore', 'ignore', 'pipe'] });
