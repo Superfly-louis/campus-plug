@@ -1,10 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../config';
+import { isSet, site } from '../config';
 import { absoluteUrl, breadcrumbNode, webPageNode } from '../lib/seo';
 
 const description = 'How Campus Plug collects, uses, and deletes personal data for the campus marketplace app.';
 const pageUrl = absoluteUrl('/privacy/');
+const email = isSet(site.supportEmail) ? site.supportEmail : null;
+const whatsapp = isSet(site.whatsappNumber) ? site.whatsappNumber : null;
+const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : null;
+const contactHref = email ? `mailto:${email}` : whatsappHref;
+const contactLabel = email ?? (whatsapp ? `WhatsApp ${whatsapp}` : null);
 ---
 
 <Base
@@ -38,8 +43,17 @@ const pageUrl = absoluteUrl('/privacy/');
 
     <h2 id="who">Who we are</h2>
     <p>
-      {site.legalName}, {site.legalAddress}, is responsible for personal data in the Campus Plug app. Contact us at
-      <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+      {site.legalName}, {site.legalAddress}, is responsible for personal data in the Campus Plug app.
+      {
+        contactHref && contactLabel ? (
+          <>
+            {' '}
+            Contact us at <a href={contactHref}>{contactLabel}</a>.
+          </>
+        ) : (
+          <> Contact us through the <a href="/support/">Support</a> page.</>
+        )
+      }
     </p>
     <p>
       Ghana's Data Protection Act, 2012 (Act 843) applies. The business is {site.dataProtectionStatus}.
@@ -100,7 +114,16 @@ const pageUrl = absoluteUrl('/privacy/');
     <h2 id="rights">Your rights</h2>
     <p>
       Under Act 843 you may ask to access, correct, or delete your personal data, and you may object to certain uses.
-      Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> to make a request.
+      {
+        contactHref && contactLabel ? (
+          <>
+            {' '}
+            Contact <a href={contactHref}>{contactLabel}</a> to make a request.
+          </>
+        ) : (
+          <> Use the <a href="/support/">Support</a> page to make a request.</>
+        )
+      }
     </p>
 
     <h2 id="security">Security</h2>
@@ -115,8 +138,14 @@ const pageUrl = absoluteUrl('/privacy/');
     <h2 id="changes">Changes and contact</h2>
     <p>If we change this policy, we will update the date at the top of this page.</p>
     <p>
-      Questions: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
-      See also <a href="/terms">Terms of Use</a> and <a href="/support">Support</a>.
+      {
+        contactHref && contactLabel ? (
+          <>
+            Questions: <a href={contactHref}>{contactLabel}</a>.{' '}
+          </>
+        ) : null
+      }
+      See also <a href="/terms/">Terms of Use</a> and <a href="/support/">Support</a>.
     </p>
   </article>
 </Base>

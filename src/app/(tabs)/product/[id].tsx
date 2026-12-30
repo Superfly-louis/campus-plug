@@ -5,6 +5,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { ImageCarousel } from '@/components/marketplace/ImageCarousel';
 import { MarketplaceState } from '@/components/marketplace/MarketplaceState';
 import { PriceText } from '@/components/marketplace/PriceText';
+import { ReportContentButton } from '@/components/marketplace/ReportContentButton';
 import { VerifiedMark } from '@/components/marketplace/VerifiedMark';
 import { OrderSheet } from '@/components/orders/OrderSheet';
 import { Avatar } from '@/components/ui/Avatar';
@@ -169,6 +170,7 @@ export default function ProductScreen() {
               <Icon color="periwinkle" name="chevron-right" />
             </Pressable>
             <Text style={typography.body}>{unavailable ? 'Currently unavailable' : 'In stock'}</Text>
+            {ownsShop ? null : <ReportContentButton targetId={detail.product.id} targetType="product" />}
           </View>
         </ScrollView>
         <View

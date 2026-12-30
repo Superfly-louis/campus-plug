@@ -5,6 +5,7 @@ import { FlatList, Pressable, Text, View } from 'react-native';
 
 import { MarketplaceState } from '@/components/marketplace/MarketplaceState';
 import { ProductCard, ProductCardSkeleton } from '@/components/marketplace/ProductCard';
+import { ReportContentButton } from '@/components/marketplace/ReportContentButton';
 import { ShopReviews } from '@/components/marketplace/ShopReviews';
 import { StatusBanner } from '@/components/marketplace/StatusBanner';
 import { VerifiedMark } from '@/components/marketplace/VerifiedMark';
@@ -212,6 +213,9 @@ export default function ShopScreen() {
             </View>
             {ownsShop ? <Text style={typography.body}>This is your listing</Text> : null}
             {vendor.description ? <Text style={typography.body}>{vendor.description}</Text> : null}
+            {ownsShop ? null : (
+              <ReportContentButton label="Report this shop" targetId={vendor.id} targetType="shop" />
+            )}
             <ShopReviews vendorId={vendor.id} />
             {paused ? <StatusBanner message="This shop is paused" tone="warning" /> : null}
             {chat.isError ? <InlineError message={toFriendlyError(chat.error)} /> : null}

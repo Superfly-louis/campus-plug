@@ -11,7 +11,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Screen } from '@/components/ui/Screen';
 import { ShellHeader } from '@/components/ui/ShellHeader';
 import { StatTile } from '@/components/ui/StatTile';
-import { SUPPORT_URL } from '@/constants/config';
+import { PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '@/constants/config';
 import { icon, layout, spacing } from '@/constants/theme';
 import { useConversations } from '@/hooks/queries/useConversations';
 import { useProfileStats } from '@/hooks/useProfileStats';
@@ -45,12 +45,8 @@ export default function ProfileScreen() {
     ]);
   };
 
-  const support = () => {
-    if (SUPPORT_URL) {
-      void Linking.openURL(SUPPORT_URL);
-      return;
-    }
-    Alert.alert('Support contact coming soon');
+  const openUrl = (url: string) => {
+    void Linking.openURL(url);
   };
 
   return (
@@ -131,7 +127,24 @@ export default function ProfileScreen() {
           title="Admin Dashboard"
         />
       ) : null}
-      <ListRow icon="headphones" onPress={support} subtitle="Get help and contact us" title="Support" />
+      <ListRow
+        icon="headphones"
+        onPress={() => openUrl(SUPPORT_URL)}
+        subtitle="Get help and contact us"
+        title="Support"
+      />
+      <ListRow
+        icon="info"
+        onPress={() => openUrl(PRIVACY_URL)}
+        subtitle="How we use your data"
+        title="Privacy Policy"
+      />
+      <ListRow
+        icon="book-open"
+        onPress={() => openUrl(TERMS_URL)}
+        subtitle="Rules for buying and selling"
+        title="Terms of Use"
+      />
       <ListRow icon="log-out" onPress={logOut} subtitle="Sign out of this device" title="Log Out" />
     </Screen>
   );

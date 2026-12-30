@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "campusplug",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "automatic",
     "backgroundColor": "#061B36",
     "androidStatusBar": {
       "barStyle": "light-content",
@@ -14,8 +14,13 @@
       "translucent": true
     },
     "ios": {
-      "bundleIdentifier": "com.campusplug.app",
-      "buildNumber": "1"
+      "bundleIdentifier": "com.campusplug.it",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSUserNotificationsUsageDescription": "Campus Plug sends alerts for orders, chats, and shop updates."
+      }
     },
     "android": {
       "package": "com.campusplug.app",
@@ -38,6 +43,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Campus Plug needs photo access so you can add pictures of your products and shop.",
+          "cameraPermission": false,
           "microphonePermission": false
         }
       ],
@@ -59,7 +65,12 @@
           "enforceContrast": false
         }
       ],
-      "expo-notifications"
+      [
+        "expo-notifications",
+        {
+          "enableBackgroundRemoteNotifications": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

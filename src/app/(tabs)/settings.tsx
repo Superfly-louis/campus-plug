@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import * as Linking from 'expo-linking';
 import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 
@@ -12,13 +13,14 @@ import { IconButton } from '@/components/ui/IconButton';
 import { InlineError } from '@/components/ui/InlineError';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
+import { PRIVACY_URL, TERMS_URL } from '@/constants/config';
 import { icon, spacing } from '@/constants/theme';
 import { deleteAccount } from '@/lib/api/notifications';
 import { updateEmail, updateProfile } from '@/lib/api/profile';
 import { useAuth } from '@/lib/auth';
-import { useTheme, useThemeMode } from '@/lib/themeMode';
 import { toFriendlyError } from '@/lib/errors';
 import { compressImage, getImageUrl, pickImages, uploadImage } from '@/lib/images';
+import { useTheme, useThemeMode } from '@/lib/themeMode';
 
 export default function SettingsScreen() {
   const { profile, session, refreshProfile, signOut } = useAuth();
@@ -190,6 +192,16 @@ export default function SettingsScreen() {
         ) : null}
         {error ? <InlineError message={error} /> : null}
         <Button disabled={deleting} label="Save profile" loading={saving} onPress={() => void save()} />
+      </View>
+
+      <View style={{ gap: spacing.sm }}>
+        <Text style={typography.eyebrow}>Legal</Text>
+        <Button
+          label="Privacy Policy"
+          onPress={() => void Linking.openURL(PRIVACY_URL)}
+          variant="ghost"
+        />
+        <Button label="Terms of Use" onPress={() => void Linking.openURL(TERMS_URL)} variant="ghost" />
       </View>
 
       <View style={{ gap: spacing.sm }}>
