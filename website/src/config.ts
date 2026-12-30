@@ -11,7 +11,7 @@ export const site = {
     ios: null,
   },
   commissionText: '[PLACEHOLDER: commission wording]',
-  lastUpdated: '23 December 2026',
+  lastUpdated: '30 December 2026',
   deleteAccountPath: 'Profile, then Settings, then Delete account',
   minAge: 18,
   dataProtectionStatus: '[PLACEHOLDER: registered or registering with the Data Protection Commission]',

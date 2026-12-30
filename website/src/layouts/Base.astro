@@ -47,7 +47,9 @@ const graph = noindex ? [] : [...defaultGraph(), ...jsonLd];
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="geo.region" content="GH" />
     <meta name="geo.placename" content={site.launchCampus} />
+    <meta name="author" content={site.siteName} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" type="application/xml" href={sitemapHref} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}

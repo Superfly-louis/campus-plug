@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqItem from '../components/FaqItem.astro';
+import { site } from '../config';
+import {
+  aboutFaqs,
+  absoluteUrl,
+  breadcrumbNode,
+  faqNode,
+  webPageNode,
+} from '../lib/seo';
+
+const pageUrl = absoluteUrl('/about/');
+const title = 'About Campus Plug Ghana';
+const description = `Campus Plug is the campus marketplace for ${site.launchCampus}. We are based in Ghana and are not the CampusPlug apps in Nigeria or South Africa.`;
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[
+    webPageNode({ url: pageUrl, title: `${title} · ${site.siteName}`, description }),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about/' },
+    ]),
+    faqNode(aboutFaqs),
+  ]}
+>
+  <article class="legal wrap">
+    <h1>About Campus Plug</h1>
+    <p class="updated">Last updated: {site.lastUpdated}</p>
+    <nav aria-label="On this page">
+      <ol>
+        <li><a href="#who">Who we are</a></li>
+        <li><a href="#ghana">Campus Plug in Ghana</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="who">Who we are</h2>
+    <p>
+      Campus Plug is a campus marketplace app for buyers and student vendors at {site.launchCampus}.
+      You can order food, fashion, services and study essentials, chat with the vendor in the app, then meet on campus.
+    </p>
+    <p>
+      Our website is <a href="https://campusplug.it.com">campusplug.it.com</a>. We are building for Ghana first,
+      starting at {site.launchCampus}.
+    </p>
+
+    <h2 id="ghana">Campus Plug in Ghana</h2>
+    <p>
+      Several products use a similar name in other countries. This Campus Plug is for {site.launchCampus} in Ghana.
+      If you searched for a campus marketplace in Ghana and landed here, you are in the right place.
+    </p>
+    <ul>
+      <li><strong>Country:</strong> Ghana</li>
+      <li><strong>Launch campus:</strong> {site.launchCampus}</li>
+      <li><strong>Payments:</strong> cash on delivery, or online with Mobile Money or card through Paystack</li>
+      <li><strong>Currency:</strong> Ghana Cedis (GHS)</li>
+    </ul>
+    <p>
+      Looking for the Nigerian CampusPlug app, or Campus Plug for South African campuses? Those are separate products
+      on different websites. This site only covers Campus Plug at {site.launchCampus}.
+    </p>
+
+    <h2 id="how">How it works</h2>
+    <ol>
+      <li>Browse approved shops and products on campus.</li>
+      <li>Chat with the vendor in the app.</li>
+      <li>Place an order and pick a meeting point: hall, hostel or gate.</li>
+      <li>Pay cash when you meet, or pay online after the vendor accepts.</li>
+      <li>Meet and collect. Follow the order from Pending to Completed.</li>
+    </ol>
+    <p>
+      Vendors apply in the app, get approved by our team, then list products. See
+      <a href="/#vendors">selling on Campus Plug</a>,
+      <a href="/campus-marketplace-ghana/">campus marketplace in Ghana</a>,
+      and <a href="/central-university/">Campus Plug at Central University</a>.
+    </p>
+
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+      <FaqItem group="about" question="Where does Campus Plug operate?">
+        <p>
+          Campus Plug launches at {site.launchCampus} in Ghana. Buyers and student vendors on that campus use the app
+          to buy and sell food, fashion and services.
+        </p>
+      </FaqItem>
+      <FaqItem group="about" question="Are you the Nigerian or South African CampusPlug?">
+        <p>
+          No. We are Campus Plug at campusplug.it.com, built for {site.launchCampus}. Apps with a similar name in
+          Nigeria or South Africa are separate products.
+        </p>
+      </FaqItem>
+      <FaqItem group="about" question="What can I buy?">
+        <p>
+          Food and drinks, fashion, services such as hair and beauty, electronics, and study essentials from approved
+          vendors on campus.
+        </p>
+      </FaqItem>
+    </div>
+  </article>
+</Base>

@@ -13,12 +13,20 @@ const groups = [
     ],
   },
   {
+    title: 'Campus',
+    links: [
+      { href: '/about/', label: 'About Campus Plug Ghana' },
+      { href: '/campus-marketplace-ghana/', label: 'Campus marketplace Ghana' },
+      { href: '/central-university/', label: 'Central University' },
+    ],
+  },
+  {
     title: 'Help',
     links: [
-      { href: '/support', label: 'Support' },
-      { href: '/delete-account', label: 'Delete account' },
-      { href: '/privacy', label: 'Privacy' },
-      { href: '/terms', label: 'Terms' },
+      { href: '/support/', label: 'Support' },
+      { href: '/delete-account/', label: 'Delete account' },
+      { href: '/privacy/', label: 'Privacy' },
+      { href: '/terms/', label: 'Terms' },
     ],
   },
 ];
@@ -26,7 +34,7 @@ const groups = [
 
 <div class="foot">
   <div class="wrap top">
-    <p class="line-up">The marketplace for buyers and student vendors at {site.launchCampus}.</p>
+    <p class="line-up">The campus marketplace for buyers and student vendors at {site.launchCampus}, Ghana.</p>
     <nav aria-label="Footer">
       {
         groups.map((group) => (
@@ -81,7 +89,7 @@ const groups = [
 
   nav {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
 
@@ -176,8 +184,8 @@ const groups = [
     }
 
     nav {
-      grid-template-columns: auto auto;
-      gap: 88px;
+      grid-template-columns: auto auto auto;
+      gap: 56px;
     }
 
     a {

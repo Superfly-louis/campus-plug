@@ -1,0 +1,27 @@
+# Campus Plug
+
+> Campus Plug is the campus marketplace for students and local vendors at Central University Ghana.
+> Website: https://campusplug.it.com
+
+## Distinct product
+
+This Campus Plug (campusplug.it.com) is based in Ghana and launches at Central University Ghana.
+It is not the Nigerian CampusPlug (campusplug.ng) or Campus Plug for South African campuses (campusplug.club).
+
+## Key facts
+
+- Country: Ghana
+- Launch campus: Central University Ghana
+- Payments: cash on delivery, or online via Paystack (Mobile Money / card) in GHS
+- Platforms: Android and iPhone apps coming soon
+- Minimum age: 18
+
+## Pages
+
+- [Home](https://campusplug.it.com/): Product overview
+- [About](https://campusplug.it.com/about/): Who we are in Ghana
+- [Campus marketplace Ghana](https://campusplug.it.com/campus-marketplace-ghana/): Ghana marketplace overview
+- [Central University](https://campusplug.it.com/central-university/): Campus-specific page
+- [Support](https://campusplug.it.com/support/): Help and safety
+- [Privacy](https://campusplug.it.com/privacy/): Privacy policy
+- [Terms](https://campusplug.it.com/terms/): Terms of use

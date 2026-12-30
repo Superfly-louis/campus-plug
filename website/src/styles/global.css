@@ -381,6 +381,17 @@ button {
   color: var(--violet);
 }
 
+.legal .faq {
+  display: grid;
+  gap: 10px;
+  max-width: 42rem;
+  margin-top: 1rem;
+}
+
+.legal .faq a {
+  color: var(--ink);
+}
+
 @media (min-width: 900px) {
   .legal {
     padding-top: 190px;

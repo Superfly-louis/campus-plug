@@ -7,7 +7,15 @@ export const ogImageAlt = 'Campus Plug logo: a purple shopping cart with a gradu
 export const locale = 'en-GH';
 export const ogLocale = 'en_GH';
 
-export const defaultDescription = `Buy and sell food, fashion and services from student vendors at ${site.launchCampus}. Cash on delivery or online. Coming to Android and iPhone.`;
+/** Names people and Google may use for this Ghana product, not the Nigeria or South Africa apps. */
+export const brandAliases = [
+  'CampusPlug',
+  'Campus Plug Ghana',
+  'Campus Plug Central University',
+  'CampusPlug Ghana',
+] as const;
+
+export const defaultDescription = `Campus Plug is the campus marketplace for students and local vendors at ${site.launchCampus}. Buy food, fashion and services on campus. Pay cash on delivery or online with Mobile Money. Coming to Android and iPhone in Ghana.`;
 
 export type JsonLd = Record<string, unknown>;
 
@@ -27,7 +35,7 @@ export function lastModifiedIso(): string | undefined {
 
 export function pageTitle(title: string): string {
   if (title === site.siteName) {
-    return `${site.siteName} | Marketplace at ${site.launchCampus}`;
+    return `${site.siteName} | Campus Marketplace at ${site.launchCampus}`;
   }
   return title.includes(site.siteName) ? title : `${title} · ${site.siteName}`;
 }
@@ -46,7 +54,11 @@ export function canonicalHref(pathname: string): string | null {
 export const homeFaqs = [
   {
     question: 'Who can use Campus Plug?',
-    answer: `Buyers and student vendors at ${site.launchCampus}. You need to be ${site.minAge} or over.`,
+    answer: `Buyers and student vendors at ${site.launchCampus} in Ghana. You need to be ${site.minAge} or over.`,
+  },
+  {
+    question: 'Is this the same as CampusPlug in Nigeria or South Africa?',
+    answer: `No. This Campus Plug (campusplug.it.com) is the campus marketplace for ${site.launchCampus} in Ghana. Other apps with a similar name serve different countries.`,
   },
   {
     question: 'How do I become a vendor?',
@@ -87,14 +99,44 @@ export const supportFaqs = [
   },
 ] as const;
 
+export const aboutFaqs = [
+  {
+    question: 'Where does Campus Plug operate?',
+    answer: `Campus Plug launches at ${site.launchCampus} in Ghana. Buyers and student vendors on that campus use the app to buy and sell food, fashion and services.`,
+  },
+  {
+    question: 'Are you the Nigerian or South African CampusPlug?',
+    answer:
+      'No. We are Campus Plug at campusplug.it.com, built for Central University Ghana. Apps with a similar name in Nigeria or South Africa are separate products.',
+  },
+  {
+    question: 'What can I buy?',
+    answer:
+      'Food and drinks, fashion, services such as hair and beauty, electronics, and study essentials from approved vendors on campus.',
+  },
+] as const;
+
 export function organizationNode(): JsonLd {
   const origin = siteOrigin();
   const node: JsonLd = {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: site.siteName,
+    alternateName: [...brandAliases],
     url: origin,
     description: defaultDescription,
+    slogan: 'Your campus, plugged in.',
+    foundingLocation: {
+      '@type': 'Place',
+      name: 'Ghana',
+    },
+    knowsAbout: [
+      'campus marketplace Ghana',
+      'student marketplace',
+      site.launchCampus,
+      'cash on delivery',
+      'Mobile Money',
+    ],
     logo: {
       '@type': 'ImageObject',
       url: absoluteUrl('/logo.png'),
@@ -123,10 +165,12 @@ export function websiteNode(): JsonLd {
     '@type': 'WebSite',
     '@id': `${origin}/#website`,
     name: site.siteName,
+    alternateName: [...brandAliases],
     url: origin,
     description: defaultDescription,
     inLanguage: locale,
     publisher: { '@id': `${origin}/#organization` },
+    about: { '@id': `${origin}/#organization` },
   };
 }
 
@@ -175,19 +219,21 @@ export function faqNode(faqs: readonly { question: string; answer: string }[]): 
 }
 
 export function mobileAppNode(): JsonLd {
-  const node: JsonLd = {
+  return {
     '@type': 'MobileApplication',
     name: site.siteName,
+    alternateName: [...brandAliases],
     operatingSystem: 'Android, iOS',
     applicationCategory: 'ShoppingApplication',
+    countriesSupported: 'GH',
     description: defaultDescription,
+    url: siteOrigin(),
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'GHS',
     },
   };
-  return node;
 }
 
 export function graphJsonLd(nodes: JsonLd[]): string {

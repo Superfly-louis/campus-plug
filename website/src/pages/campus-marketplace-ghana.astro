@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+import { absoluteUrl, breadcrumbNode, webPageNode } from '../lib/seo';
+
+const pageUrl = absoluteUrl('/campus-marketplace-ghana/');
+const title = 'Campus Marketplace in Ghana';
+const description = `Campus Plug is a campus marketplace in Ghana for students and local vendors at ${site.launchCampus}. Buy and sell on campus with cash or Mobile Money.`;
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[
+    webPageNode({ url: pageUrl, title: `${title} · ${site.siteName}`, description }),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Campus marketplace Ghana', path: '/campus-marketplace-ghana/' },
+    ]),
+  ]}
+>
+  <article class="legal wrap">
+    <h1>Campus marketplace in Ghana</h1>
+    <p class="updated">Last updated: {site.lastUpdated}</p>
+    <nav aria-label="On this page">
+      <ol>
+        <li><a href="#what">What Campus Plug is</a></li>
+        <li><a href="#buy">For buyers</a></li>
+        <li><a href="#sell">For vendors</a></li>
+        <li><a href="#pay">Payments in GHS</a></li>
+        <li><a href="#why">Why a campus marketplace</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what">What Campus Plug is</h2>
+    <p>
+      Campus Plug is a campus marketplace app for Ghana. It connects buyers with student and local vendors at
+      {site.launchCampus}, so you can find lunch, fashion, services and study essentials without leaving campus chat
+      chaos.
+    </p>
+    <p>
+      If you searched for a <strong>campus marketplace in Ghana</strong>, or for <strong>Campus Plug</strong> at
+      {site.launchCampus}, this is the product at <a href="https://campusplug.it.com">campusplug.it.com</a>.
+    </p>
+
+    <h2 id="buy">For buyers</h2>
+    <ul>
+      <li>Browse shops that our team has already approved.</li>
+      <li>Message the vendor in the app before you order.</li>
+      <li>Pick a meeting point on campus: hall, hostel or gate.</li>
+      <li>Pay cash when you collect, or pay online after the vendor accepts.</li>
+      <li>Track the order from Pending to Completed.</li>
+    </ul>
+    <p>
+      Read more on the <a href="/">Campus Plug home page</a> and in our
+      <a href="/support/">support and safety tips</a>.
+    </p>
+
+    <h2 id="sell">For vendors</h2>
+    <p>
+      Student vendors and local sellers at {site.launchCampus} can turn a side hustle into a shop. Apply in the app,
+      wait for approval, then list products with photos and prices. Online payments are settled through Paystack in
+      Ghana Cedis.
+    </p>
+    <p>
+      Start from <a href="/#vendors">Sell on Campus Plug</a> or read
+      <a href="/central-university/">Campus Plug at Central University</a>.
+    </p>
+
+    <h2 id="pay">Payments in GHS</h2>
+    <p>
+      Campus Plug is built for Ghana. Buyers can pay cash on delivery when they meet the vendor, or pay online with
+      Mobile Money or card through Paystack after the vendor accepts the order. The app does not store card or Mobile
+      Money details.
+    </p>
+
+    <h2 id="why">Why a campus marketplace</h2>
+    <p>
+      Students already buy and sell on campus every day. A dedicated campus marketplace keeps chat, orders and shop
+      profiles in one place, with approved vendors and a clear order status. Campus Plug starts at
+      {site.launchCampus} and is coming to Android and iPhone.
+    </p>
+    <p>
+      Learn who we are on the <a href="/about/">About Campus Plug Ghana</a> page.
+    </p>
+  </article>
+</Base>

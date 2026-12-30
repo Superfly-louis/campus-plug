@@ -25,7 +25,10 @@ export default defineConfig({
         const path = new URL(item.url).pathname;
         const lastmod = lastModifiedIso();
         if (lastmod) item.lastmod = lastmod;
-        item.priority = path === '/' ? 1 : 0.7;
+        if (path === '/') item.priority = 1;
+        else if (path.includes('campus-marketplace') || path.includes('central-university') || path.includes('about')) {
+          item.priority = 0.9;
+        } else item.priority = 0.7;
         return item;
       },
     }),

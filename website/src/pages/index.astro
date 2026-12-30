@@ -19,7 +19,8 @@ import {
 } from '../lib/seo';
 import { site } from '../config';
 
-const title = pageTitle(site.siteName);
+const title = site.siteName;
+const formattedTitle = pageTitle(title);
 const description = defaultDescription;
 const homeUrl = absoluteUrl('/');
 ---
@@ -27,7 +28,7 @@ const homeUrl = absoluteUrl('/');
 <Base
   title={title}
   description={description}
-  jsonLd={[webPageNode({ url: homeUrl, title, description }), faqNode(homeFaqs), mobileAppNode()]}
+  jsonLd={[webPageNode({ url: homeUrl, title: formattedTitle, description }), faqNode(homeFaqs), mobileAppNode()]}
 >
   <svg class="cord" aria-hidden="true">
     <path class="wire" data-wire></path>
